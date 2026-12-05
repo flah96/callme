@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call_me - اتصال صوتي</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 20px; background: #0f172a; color: #f8fafc;
+      display: flex; justify-content: center; align-items: center; min-height: 100vh;
+    }
+    .card {
+      width: 100%; max-width: 440px; background: #1e293b; border: 1px solid #334155;
+      border-radius: 16px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    h2, h3 { margin: 0 0 12px; }
+    p.note { font-size: 13px; color: #94a3b8; margin: 6px 0 14px; line-height: 1.5; }
+    input {
+      width: 100%; padding: 11px 12px; margin-bottom: 10px; border-radius: 10px;
+      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      flex: 1; padding: 11px 14px; border: 0; border-radius: 10px; cursor: pointer;
+      font-weight: 600; font-size: 14px; background: #2563eb; color: #fff;
+    }
+    button.secondary { background: #334155; }
+    button.danger { background: #dc2626; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .box {
+      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+      padding: 10px 12px; margin: 10px 0; font-size: 13px; word-break: break-all;
+    }
+    .status { font-size: 13px; color: #38bdf8; margin-top: 10px; min-height: 20px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Call_me الصوتية</h2>
+
+    <!-- قسم تسجيل الدخول وإنشاء الحساب -->
+    <div id="authSection">
+      <p class="note">سجّل حساباً جديداً أو ادخل بحسابك للبدء.</p>
+      <input type="email" id="emailInput" placeholder="البريد الإلكتروني" />
+      <input type="password" id="passwordInput" placeholder="كلمة المرور (6 أحرف فأكثر)" />
+      <div class="row">
+        <button id="signupBtn">إنشاء حساب</button>
+        <button id="loginBtn" class="secondary">دخول</button>
+      </div>
+    </div>
+
+    <!-- قسم المكالمات بعد تسجيل الدخول -->
+    <div id="callSection" class="hidden">
+      <div class="box">
+        <strong>حسابك:</strong> <span id="userEmail"></span><br />
+        <strong>معرّف الاتصال الخاص بك (UID):</strong><br />
+        <span id="myUid"></span>
+      </div>
+      <button id="copyUidBtn" class="secondary" style="width:100%; margin-bottom:12px;">نسخ معرّفك (UID)</button>
+
+      <input type="text" id="targetUidInput" placeholder="أدخل UID الشخص الذي تريد الاتصال به" />
+      <div class="row">
+        <button id="callBtn">بدء اتصال صوتي</button>
+        <button id="answerBtn" class="secondary" disabled>الرد على مكالمة واردة</button>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button id="muteBtn" class="secondary" disabled>كتم الميكروفون</button>
+        <button id="hangupBtn" class="danger" disabled>إنهاء المكالمة</button>
+      </div>
+
+      <button id="logoutBtn" class="secondary" style="width:100%; margin-top:14px;">تسجيل الخروج</button>
+    </div>
+
+    <div id="statusText" class="status"></div>
+    <audio id="remoteAudio" autoplay playsinline></audio>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
+      onSnapshot, collection, addDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyCX5RCtXyTpJydKM_S-5PHS0MtpYYNZXVI",
+      authDomain: "call-me-e2d2e.firebaseapp.com",
+      projectId: "call-me-e2d2e",
+      storageBucket: "call-me-e2d2e.firebasestorage.app",
+      messagingSenderId: "441174206674",
+      appId: "1:441174206674:web:fab15a138bd60bd498a50b",
+      measurementId: "G-1T4KY8W71F"
+    };
+
+    const rtcConfig = {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" }
+      ]
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let pc = null;
+    let localStream = null;
+    let activeCallId = null;
+    let unsubCallDoc = null;
+    let unsubCallerCandidates = null;
+    let unsubCalleeCandidates = null;
+    let incomingCallDoc = null;
+    let isMuted = false;
+
+    const authSection = document.getElementById("authSection");
+    const callSection = document.getElementById("callSection");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const signupBtn = document.getElementById("signupBtn");
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const userEmailEl = document.getElementById("userEmail");
+    const myUidEl = document.getElementById("myUid");
+    const copyUidBtn = document.getElementById("copyUidBtn");
+    const targetUidInput = document.getElementById("targetUidInput");
+    const callBtn = document.getElementById("callBtn");
+    const answerBtn = document.getElementById("answerBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const hangupBtn = document.getElementById("hangupBtn");
+    const statusText = document.getElementById("statusText");
+    const remoteAudio = document.getElementById("remoteAudio");
+
+    const setStatus = (msg) => { statusText.textContent = msg; };
+
+    signupBtn.onclick = async () => {
+      try {
+        setStatus("جاري إنشاء الحساب...");
+        await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+        setStatus("تم إنشاء الحساب بنجاح.");
+      } catch (e) { setStatus("خطأ: " + e.message); }
+    };
+
+    loginBtn.onclick = async () => {
+      try {
+        setStatus("جاري تسجيل الدخول...");
+        await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+      } catch (e) { setStatus("خطأ: " + e.message); }
+    };
+
+    logoutBtn.onclick = async () => {
+      await cleanupCall(false);
+      await signOut(auth);
+    };
+
+    copyUidBtn.onclick = async () => {
+      await navigator.clipboard.writeText(myUidEl.textContent);
+      setStatus("تم نسخ معرّفك UID.");
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        authSection.classList.add("hidden");
+        callSection.classList.remove("hidden");
+        userEmailEl.textContent = user.email;
+        myUidEl.textContent = user.uid;
+        await setDoc(doc(db, "users", user.uid), { email: user.email, updatedAt: Date.now() }, { merge: true });
+        listenForIncomingCalls(user.uid);
+        setStatus("جاهز للاتصال.");
+      } else {
+        callSection.classList.add("hidden");
+        authSection.classList.remove("hidden");
+        setStatus("");
+      }
+    });
+
+    async function initLocalAudio() {
+      if (!localStream) {
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      }
+      return localStream;
+    }
+
+    function createPeerConnection(callRef, isCaller) {
+      const peer = new RTCPeerConnection(rtcConfig);
+      localStream.getTracks().forEach(track => peer.addTrack(track, localStream));
+
+      peer.ontrack = (event) => {
+        remoteAudio.srcObject = event.streams[0];
+        setStatus("المكالمة الصوتية متصلة الآن.");
+      };
+
+      const candidatesCol = collection(callRef, isCaller ? "callerCandidates" : "calleeCandidates");
+      peer.onicecandidate = async (event) => {
+        if (event.candidate) {
+          await addDoc(candidatesCol, event.candidate.toJSON());
+        }
+      };
+
+      peer.onconnectionstatechange = () => {
+        if (peer.connectionState === "disconnected" || peer.connectionState === "failed") {
+          setStatus("انقطع الاتصال الصوتي.");
+        }
+      };
+
+      return peer;
+    }
+
+    callBtn.onclick = async () => {
+      const calleeId = targetUidInput.value.trim();
+      if (!calleeId) return setStatus("أدخل UID الطرف الآخر أولاً.");
+      if (calleeId === currentUser.uid) return setStatus("لا يمكنك الاتصال بحسابك نفسه.");
+
+      try {
+        setStatus("جاري تجهيز الميكروفون وإرسال طلب الاتصال...");
+        await initLocalAudio();
+        const callId = `${currentUser.uid}_${calleeId}_${Date.now()}`;
+        activeCallId = callId;
+        const callRef = doc(db, "calls", callId);
+
+        pc = createPeerConnection(callRef, true);
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+
+        await setDoc(callRef, {
+          callerId: currentUser.uid,
+          callerEmail: currentUser.email,
+          calleeId,
+          status: "calling",
+          offer: { type: offer.type, sdp: offer.sdp },
+          createdAt: Date.now()
+        });
+
+        toggleCallControls(true);
+        watchCallDocument(callRef);
+        watchRemoteCandidates(callRef, "calleeCandidates");
+        setStatus("بانتظار رد الطرف الآخر...");
+      } catch (e) {
+        setStatus("تعذر بدء المكالمة: " + e.message);
+      }
+    };
+
+    function listenForIncomingCalls(myUid) {
+      const checkIncoming = async (snap) => {
+        snap.docChanges().forEach((change) => {
+          const data = change.doc.data();
+          if (change.type !== "removed" && data.calleeId === myUid && data.status === "calling") {
+            incomingCallDoc = { id: change.doc.id, ref: change.doc.ref, data };
+            answerBtn.disabled = false;
+            hangupBtn.disabled = false;
+            setStatus(`مكالمة صوتية واردة من: ${data.callerEmail || data.callerId}`);
+          }
+        });
+      };
+
+      onSnapshot(collection(db, "calls"), checkIncoming);
+    }
+
+    answerBtn.onclick = async () => {
+      if (!incomingCallDoc) return;
+      try {
+        setStatus("جاري الرد على المكالمة...");
+        await initLocalAudio();
+        const { ref, data } = incomingCallDoc;
+        activeCallId = incomingCallDoc.id;
+        answerBtn.disabled = true;
+
+        pc = createPeerConnection(ref, false);
+        await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+
+        await updateDoc(ref, {
+          status: "connected",
+          answer: { type: answer.type, sdp: answer.sdp }
+        });
+
+        toggleCallControls(true);
+        watchCallDocument(ref);
+        watchRemoteCandidates(ref, "callerCandidates");
+        incomingCallDoc = null;
+      } catch (e) {
+        setStatus("خطأ أثناء الرد: " + e.message);
+      }
+    };
+
+    function watchCallDocument(callRef) {
+      if (unsubCallDoc) unsubCallDoc();
+      unsubCallDoc = onSnapshot(callRef, async (snap) => {
+        if (!snap.exists()) {
+          setStatus("تم إنهاء المكالمة.");
+          await cleanupCall(false);
+          return;
+        }
+        const data = snap.data();
+        if (data.status === "ended") {
+          setStatus("تم إنهاء المكالمة من الطرف الآخر.");
+          await cleanupCall(false);
+          return;
+        }
+        if (data.answer && pc && !pc.currentRemoteDescription) {
+          await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
+        }
+      });
+    }
+
+    function watchRemoteCandidates(callRef, subColName) {
+      if (subColName === "calleeCandidates" && unsubCalleeCandidates) unsubCalleeCandidates();
+      if (subColName === "callerCandidates" && unsubCallerCandidates) unsubCallerCandidates();
+
+      const unsub = onSnapshot(collection(callRef, subColName), (snap) => {
+        snap.docChanges().forEach(async (change) => {
+          if (change.type === "added" && pc) {
+            try {
+              await pc.addIceCandidate(new RTCIceCandidate(change.doc.data()));
+            } catch (e) {}
+          }
+        });
+      });
+
+      if (subColName === "calleeCandidates") unsubCalleeCandidates = unsub;
+      else unsubCallerCandidates = unsub;
+    }
+
+    muteBtn.onclick = () => {
+      if (!localStream) return;
+      isMuted = !isMuted;
+      localStream.getAudioTracks().forEach(t => { t.enabled = !isMuted; });
+      muteBtn.textContent = isMuted ? "إلغاء الكتم" : "كتم الميكروفون";
+    };
+
+    hangupBtn.onclick = async () => {
+      await cleanupCall(true);
+      setStatus("تم إنهاء المكالمة.");
+    };
+
+    function toggleCallControls(inCall) {
+      callBtn.disabled = inCall;
+      muteBtn.disabled = !inCall;
+      hangupBtn.disabled = !inCall && !incomingCallDoc;
+    }
+
+    async function cleanupCall(updateRemote) {
+      if (unsubCallDoc) { unsubCallDoc(); unsubCallDoc = null; }
+      if (unsubCallerCandidates) { unsubCallerCandidates(); unsubCallerCandidates = null; }
+      if (unsubCalleeCandidates) { unsubCalleeCandidates(); unsubCalleeCandidates = null; }
+
+      if (activeCallId && updateRemote) {
+        try { await deleteDoc(doc(db, "calls", activeCallId)); } catch (e) {}
+      }
+
+      if (pc) { pc.close(); pc = null; }
+      if (localStream) {
+        localStream.getTracks().forEach(t => t.stop());
+        localStream = null;
+      }
+      remoteAudio.srcObject = null;
+      activeCallId = null;
+      incomingCallDoc = null;
+      isMuted = false;
+      muteBtn.textContent = "كتم الميكروفون";
+      answerBtn.disabled = true;
+      toggleCallControls(false);
+    }
+  </script>
+</body>
+</html>
