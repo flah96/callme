@@ -2,213 +2,267 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Call_me - اتصال صوتي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Call_me</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    :root {
+      --bg: #070b14;
+      --surface: rgba(17, 24, 39, 0.85);
+      --surface-2: #111827;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-2: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
 
     body {
-      min-height: 100vh;
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(59, 130, 246, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 16px;
-      background: #0a0a1a;
-      background-image:
-        radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
-      color: #f1f5f9;
     }
 
-    .card {
+    .app {
       width: 100%;
-      max-width: 460px;
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      max-width: 420px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-      background: linear-gradient(135deg, #a5b4fc, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    p.note {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.45);
-      margin-bottom: 18px;
-      line-height: 1.6;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px 16px;
-      margin-bottom: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      font-size: 14px;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    input::placeholder { color: rgba(255, 255, 255, 0.3); }
-    input:focus {
-      outline: none;
-      border-color: rgba(139, 92, 246, 0.5);
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
-    }
-
-    .row {
+    .brand {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
     }
 
-    button {
-      flex: 1;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.25);
       font-weight: 600;
+    }
+
+    .field {
+      width: 100%;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.75);
+      color: var(--text);
       font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field:focus {
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
       color: #fff;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    button:active { transform: scale(0.97); }
-
-    button.primary {
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
-    }
-    button.primary:hover {
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      transition: transform 0.12s, opacity 0.2s;
     }
 
-    button.secondary {
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn.ghost {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
-    button.secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.2);
+    .btn.danger {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
     }
-
-    button.danger {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.25);
-    }
-    button.danger:hover {
-      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
-      transform: translateY(-1px);
+    .btn.warn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
     }
 
-    button:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
-    .box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 14px 16px;
+    .profile-card {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
       margin-bottom: 14px;
-      font-size: 13px;
-      line-height: 1.8;
-      word-break: break-all;
-      backdrop-filter: blur(10px);
     }
-    .box strong { color: rgba(255, 255, 255, 0.7); }
+
+    .profile-email {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .uid-box {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .call-stage {
+      text-align: center;
+      padding: 14px 10px;
+      margin: 12px 0;
+      border-radius: 18px;
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border);
+    }
+
+    .avatar-ring {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(59, 130, 246, 0.22));
+      border: 2px solid rgba(16, 185, 129, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
 
     .status {
-      font-size: 13px;
-      color: #818cf8;
-      margin-top: 16px;
-      min-height: 20px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #6ee7b7;
       text-align: center;
+      min-height: 18px;
     }
 
     .hidden { display: none; }
-
-    .icon {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 16px;
-    }
-
-    /* ===== Responsive ===== */
-    @media (max-width: 480px) {
-      .card {
-        padding: 20px 16px;
-        border-radius: 16px;
-      }
-      h2 { font-size: 1.3rem; }
-      .row { flex-direction: column; }
-      button { width: 100%; }
-      input { padding: 12px 14px; }
-    }
-
-    @media (min-width: 768px) {
-      .card { padding: 32px; }
-    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>📞 Call_me الصوتية</h2>
+  <div class="app">
+    <div class="brand">
+      <div class="brand-left">
+        <div class="logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Call_me</h1>
+          <span>مكالمات صوتية فورية</span>
+        </div>
+      </div>
+      <div class="pill" id="netBadge">HD VOICE</div>
+    </div>
 
-    <!-- قسم تسجيل الدخول -->
     <div id="authSection">
-      <p class="note">سجّل حساباً جديداً أو ادخل بحسابك للبدء.</p>
-      <input type="email" id="emailInput" placeholder="✉️ البريد الإلكتروني" />
-      <input type="password" id="passwordInput" placeholder="🔒 كلمة المرور (6 أحرف فأكثر)" />
-      <div class="row">
-        <button id="signupBtn" class="primary">إنشاء حساب</button>
-        <button id="loginBtn" class="secondary">دخول</button>
+      <input class="field" type="email" id="emailInput" placeholder="البريد الإلكتروني" />
+      <input class="field" type="password" id="passwordInput" placeholder="كلمة المرور" />
+      <div class="grid-2">
+        <button class="btn" id="signupBtn">حساب جديد</button>
+        <button class="btn ghost" id="loginBtn">تسجيل الدخول</button>
       </div>
     </div>
 
-    <!-- قسم المكالمات -->
     <div id="callSection" class="hidden">
-      <div class="box">
-        <strong>حسابك:</strong> <span id="userEmail"></span><br />
-        <strong>معرّف الاتصال (UID):</strong><br />
-        <span id="myUid"></span>
-      </div>
-      <button id="copyUidBtn" class="secondary" style="width:100%; margin-bottom:14px;">📋 نسخ معرّفك (UID)</button>
-
-      <input type="text" id="targetUidInput" placeholder="🎯 أدخل UID الشخص الذي تريد الاتصال به" />
-      <div class="row">
-        <button id="callBtn" class="primary">📞 بدء اتصال صوتي</button>
-        <button id="answerBtn" class="secondary" disabled>✅ الرد على مكالمة واردة</button>
-      </div>
-      <div class="row" style="margin-top:10px;">
-        <button id="muteBtn" class="secondary" disabled>🔇 كتم الميكروفون</button>
-        <button id="hangupBtn" class="danger" disabled>📵 إنهاء المكالمة</button>
+      <div class="profile-card">
+        <div class="profile-email" id="userEmail"></div>
+        <div class="uid-box" id="myUid"></div>
+        <button class="btn ghost" id="copyUidBtn" style="padding:9px 12px; font-size:12.5px;">نسخ المعرّف (UID)</button>
       </div>
 
-      <button id="logoutBtn" class="secondary" style="width:100%; margin-top:16px;">🚪 تسجيل الخروج</button>
+      <input class="field" type="text" id="targetUidInput" placeholder="معرّف الطرف الآخر (UID)" />
+
+      <div class="call-stage">
+        <div class="avatar-ring">🎙️</div>
+        <div id="callPeerLabel" style="font-size:13px; color:var(--muted);">جاهز للاتصال</div>
+        <div class="timer" id="callTimer">00:00</div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <button class="btn" id="callBtn">اتصال</button>
+        <button class="btn warn" id="answerBtn" disabled>رد</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <button class="btn ghost" id="muteBtn" disabled>كتم الصوت</button>
+        <button class="btn ghost" id="speakerBtn" disabled>سماعة الأذن</button>
+      </div>
+
+      <button class="btn danger" id="hangupBtn" disabled style="margin-bottom:10px;">إنهاء المكالمة</button>
+      <button class="btn ghost" id="logoutBtn" style="padding:10px; font-size:12.5px;">تسجيل الخروج</button>
     </div>
 
-    <div id="statusText" class="status"></div>
+    <div class="status" id="statusText"></div>
     <audio id="remoteAudio" autoplay playsinline></audio>
   </div>
 
@@ -235,11 +289,23 @@
       measurementId: "G-1T4KY8W71F"
     };
 
+    // أضف خادم TURN هنا إذا توفر لديك لضمان عبور الصوت بين 4G و Wi-Fi
+    const TURN_SERVERS = [
+      // مثال:
+      // {
+      //   urls: ["turn:YOUR_TURN_HOST:3478", "turns:YOUR_TURN_HOST:5349"],
+      //   username: "YOUR_USERNAME",
+      //   credential: "YOUR_PASSWORD"
+      // }
+    ];
+
     const rtcConfig = {
       iceServers: [
         { urls: "stun:stun.l.google.com:19302" },
-        { urls: "stun:stun1.l.google.com:19302" }
-      ]
+        { urls: "stun:stun1.l.google.com:19302" },
+        ...TURN_SERVERS
+      ],
+      iceCandidatePoolSize: 10
     };
 
     const app = initializeApp(firebaseConfig);
@@ -257,6 +323,9 @@
     let unsubIncomingCalls = null;
     let incomingCallDoc = null;
     let isMuted = false;
+    let useSpeaker = false;
+    let timerInterval = null;
+    let callSeconds = 0;
 
     const authSection = document.getElementById("authSection");
     const callSection = document.getElementById("callSection");
@@ -272,11 +341,40 @@
     const callBtn = document.getElementById("callBtn");
     const answerBtn = document.getElementById("answerBtn");
     const muteBtn = document.getElementById("muteBtn");
+    const speakerBtn = document.getElementById("speakerBtn");
     const hangupBtn = document.getElementById("hangupBtn");
     const statusText = document.getElementById("statusText");
     const remoteAudio = document.getElementById("remoteAudio");
+    const callTimer = document.getElementById("callTimer");
+    const callPeerLabel = document.getElementById("callPeerLabel");
 
     const setStatus = (msg) => { statusText.textContent = msg; };
+
+    function setAndroidAudioMode(speaker) {
+      if (window.AndroidAudio && typeof window.AndroidAudio.setSpeakerphone === "function") {
+        try { window.AndroidAudio.setSpeakerphone(Boolean(speaker)); } catch (e) {}
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      callSeconds = 0;
+      callTimer.textContent = "00:00";
+      timerInterval = setInterval(() => {
+        callSeconds++;
+        const m = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+        const s = String(callSeconds % 60).padStart(2, "0");
+        callTimer.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      callTimer.textContent = "00:00";
+    }
 
     window.receiveFcmToken = async function(token) {
       if (!token) return;
@@ -352,7 +450,7 @@
 
     copyUidBtn.onclick = async () => {
       await navigator.clipboard.writeText(myUidEl.textContent);
-      setStatus("تم نسخ معرّفك UID.");
+      setStatus("تم نسخ المعرّف.");
     };
 
     onAuthStateChanged(auth, async (user) => {
@@ -365,7 +463,7 @@
         await setDoc(doc(db, "users", user.uid), { email: user.email, updatedAt: Date.now() }, { merge: true });
         await syncFcmTokenForUser(user.uid);
         listenForIncomingCalls(user.uid);
-        setStatus("جاهز للاتصال.");
+        setStatus("متصل وجاهز.");
       } else {
         callSection.classList.add("hidden");
         authSection.classList.remove("hidden");
@@ -375,18 +473,41 @@
 
     async function initLocalAudio() {
       if (!localStream) {
-        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+            channelCount: 1,
+            sampleRate: 48000
+          },
+          video: false
+        });
       }
+      useSpeaker = false;
+      speakerBtn.textContent = "سماعة الأذن";
+      setAndroidAudioMode(false);
       return localStream;
+    }
+
+    function preferOpusHighQuality(sdp) {
+      return sdp.replace(
+        "a=fmtp:111 minptime=10;useinbandfec=1",
+        "a=fmtp:111 minptime=10;useinbandfec=1;stereo=0;maxaveragebitrate=64000"
+      );
     }
 
     function createPeerConnection(callRef, isCaller) {
       const peer = new RTCPeerConnection(rtcConfig);
       localStream.getTracks().forEach(track => peer.addTrack(track, localStream));
 
-      peer.ontrack = (event) => {
+      peer.ontrack = async (event) => {
         remoteAudio.srcObject = event.streams[0];
-        setStatus("المكالمة الصوتية متصلة الآن.");
+        try { await remoteAudio.play(); } catch (e) {}
+        setAndroidAudioMode(useSpeaker);
+        startTimer();
+        callPeerLabel.textContent = "مكالمة نشطة";
+        setStatus("الصوت متصل.");
       };
 
       const candidatesCol = collection(callRef, isCaller ? "callerCandidates" : "calleeCandidates");
@@ -396,9 +517,9 @@
         }
       };
 
-      peer.onconnectionstatechange = () => {
-        if (peer.connectionState === "disconnected" || peer.connectionState === "failed") {
-          setStatus("انقطع الاتصال الصوتي.");
+      peer.oniceconnectionstatechange = () => {
+        if (peer.iceConnectionState === "failed") {
+          setStatus("تعذر عبور الصوت بين الشبكتين (يلزم خادم TURN).");
         }
       };
 
@@ -407,11 +528,11 @@
 
     callBtn.onclick = async () => {
       const calleeId = targetUidInput.value.trim();
-      if (!calleeId) return setStatus("أدخل UID الطرف الآخر أولاً.");
-      if (calleeId === currentUser.uid) return setStatus("لا يمكنك الاتصال بحسابك نفسه.");
+      if (!calleeId) return setStatus("أدخل معرّف الطرف الآخر.");
+      if (calleeId === currentUser.uid) return setStatus("لا يمكن الاتصال بنفس الحساب.");
 
       try {
-        setStatus("جاري تجهيز الميكروفون وإرسال طلب الاتصال...");
+        setStatus("جاري تجهيز الميكروفون...");
         await initLocalAudio();
         const callId = `${currentUser.uid}_${calleeId}_${Date.now()}`;
         activeCallId = callId;
@@ -419,6 +540,7 @@
 
         pc = createPeerConnection(callRef, true);
         const offer = await pc.createOffer();
+        offer.sdp = preferOpusHighQuality(offer.sdp);
         await pc.setLocalDescription(offer);
 
         await setDoc(callRef, {
@@ -432,12 +554,13 @@
 
         await notifyCallee(calleeId, callId);
 
+        callPeerLabel.textContent = "جاري الاتصال...";
         toggleCallControls(true);
         watchCallDocument(callRef);
         watchRemoteCandidates(callRef, "calleeCandidates");
-        setStatus("بانتظار رد الطرف الآخر...");
+        setStatus("تم إرسال طلب الاتصال.");
       } catch (e) {
-        setStatus("تعذر بدء المكالمة: " + e.message);
+        setStatus("خطأ: " + e.message);
       }
     };
 
@@ -451,7 +574,8 @@
             incomingCallDoc = { id: change.doc.id, ref: change.doc.ref, data };
             answerBtn.disabled = false;
             hangupBtn.disabled = false;
-            setStatus(`مكالمة صوتية واردة من: ${data.callerEmail || data.callerId}`);
+            callPeerLabel.textContent = data.callerEmail || data.callerId;
+            setStatus("مكالمة واردة...");
           }
         });
       };
@@ -462,7 +586,7 @@
     answerBtn.onclick = async () => {
       if (!incomingCallDoc) return;
       try {
-        setStatus("جاري الرد على المكالمة...");
+        setStatus("جاري فتح المكالمة...");
         await initLocalAudio();
         const { ref, data } = incomingCallDoc;
         activeCallId = incomingCallDoc.id;
@@ -471,6 +595,7 @@
         pc = createPeerConnection(ref, false);
         await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
         const answer = await pc.createAnswer();
+        answer.sdp = preferOpusHighQuality(answer.sdp);
         await pc.setLocalDescription(answer);
 
         await updateDoc(ref, {
@@ -491,13 +616,13 @@
       if (unsubCallDoc) unsubCallDoc();
       unsubCallDoc = onSnapshot(callRef, async (snap) => {
         if (!snap.exists()) {
-          setStatus("تم إنهاء المكالمة.");
+          setStatus("انتهت المكالمة.");
           await cleanupCall(false);
           return;
         }
         const data = snap.data();
         if (data.status === "ended") {
-          setStatus("تم إنهاء المكالمة من الطرف الآخر.");
+          setStatus("أنهى الطرف الآخر المكالمة.");
           await cleanupCall(false);
           return;
         }
@@ -529,7 +654,13 @@
       if (!localStream) return;
       isMuted = !isMuted;
       localStream.getAudioTracks().forEach(t => { t.enabled = !isMuted; });
-      muteBtn.textContent = isMuted ? "🔊 إلغاء الكتم" : "🔇 كتم الميكروفون";
+      muteBtn.textContent = isMuted ? "إلغاء الكتم" : "كتم الصوت";
+    };
+
+    speakerBtn.onclick = () => {
+      useSpeaker = !useSpeaker;
+      speakerBtn.textContent = useSpeaker ? "مكبر الصوت" : "سماعة الأذن";
+      setAndroidAudioMode(useSpeaker);
     };
 
     hangupBtn.onclick = async () => {
@@ -540,10 +671,12 @@
     function toggleCallControls(inCall) {
       callBtn.disabled = inCall;
       muteBtn.disabled = !inCall;
+      speakerBtn.disabled = !inCall;
       hangupBtn.disabled = !inCall && !incomingCallDoc;
     }
 
     async function cleanupCall(updateRemote) {
+      stopTimer();
       if (unsubCallDoc) { unsubCallDoc(); unsubCallDoc = null; }
       if (unsubCallerCandidates) { unsubCallerCandidates(); unsubCallerCandidates = null; }
       if (unsubCalleeCandidates) { unsubCalleeCandidates(); unsubCalleeCandidates = null; }
@@ -561,10 +694,13 @@
       activeCallId = null;
       incomingCallDoc = null;
       isMuted = false;
-      muteBtn.textContent = "🔇 كتم الميكروفون";
+      useSpeaker = false;
+      muteBtn.textContent = "كتم الصوت";
+      speakerBtn.textContent = "سماعة الأذن";
+      callPeerLabel.textContent = "جاهز للاتصال";
       answerBtn.disabled = true;
       toggleCallControls(false);
     }
   </script>
 </body>
-</html>   
+</html>
