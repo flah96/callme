@@ -88,8 +88,8 @@
       onSnapshot, collection, addDoc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ضع هنا رابط دالة/خادم الإرسال الخلفي (Cloud Function / Webhook) إذا توفّر لديك لإرسال FCM V1
-    const PUSH_WEBHOOK_URL = "";
+    // رابط خادم الإرسال الخلفي على Render لإرسال إشعارات FCM V1
+    const PUSH_WEBHOOK_URL = "https://callme-bush.onrender.com/notify";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCX5RCtXyTpJydKM_S-5PHS0MtpYYNZXVI",
