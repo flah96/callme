@@ -88,7 +88,9 @@
       onSnapshot, collection, addDoc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    // ضع هنا رابط دالة/خادم الإرسال الخلفي (Cloud Function / Webhook) إذا توفّر لديك لإرسال FCM V1
+    const PUSH_WEBHOOK_URL = "";
+
     const firebaseConfig = {
       apiKey: "AIzaSyCX5RCtXyTpJydKM_S-5PHS0MtpYYNZXVI",
       authDomain: "call-me-e2d2e.firebaseapp.com",
@@ -111,12 +113,14 @@
     const db = getFirestore(app);
 
     let currentUser = null;
+    let pendingFcmToken = window.__PENDING_FCM_TOKEN__ || null;
     let pc = null;
     let localStream = null;
     let activeCallId = null;
     let unsubCallDoc = null;
     let unsubCallerCandidates = null;
     let unsubCalleeCandidates = null;
+    let unsubIncomingCalls = null;
     let incomingCallDoc = null;
     let isMuted = false;
 
@@ -140,6 +144,59 @@
 
     const setStatus = (msg) => { statusText.textContent = msg; };
 
+    // استقبال FCM Token من تطبيق الأندرويد وحفظه في Firestore تحت UID المستخدم
+    window.receiveFcmToken = async function(token) {
+      if (!token) return;
+      pendingFcmToken = token;
+      try { localStorage.setItem("callme_fcm_token", token); } catch (e) {}
+      if (currentUser) {
+        try {
+          await setDoc(doc(db, "users", currentUser.uid), {
+            fcmToken: token,
+            tokenUpdatedAt: Date.now()
+          }, { merge: true });
+        } catch (e) {}
+      }
+    };
+
+    async function syncFcmTokenForUser(userId) {
+      let tokenToSave = pendingFcmToken;
+      if (!tokenToSave) {
+        try { tokenToSave = localStorage.getItem("callme_fcm_token"); } catch (e) {}
+      }
+      if (tokenToSave && userId) {
+        try {
+          await setDoc(doc(db, "users", userId), {
+            fcmToken: tokenToSave,
+            tokenUpdatedAt: Date.now()
+          }, { merge: true });
+        } catch (e) {}
+      }
+    }
+
+    async function notifyCallee(calleeId, callId) {
+      try {
+        const targetSnap = await getDoc(doc(db, "users", calleeId));
+        const targetToken = targetSnap.exists() ? targetSnap.data().fcmToken : null;
+
+        if (PUSH_WEBHOOK_URL && targetToken) {
+          await fetch(PUSH_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              token: targetToken,
+              calleeId,
+              callerId: currentUser.uid,
+              callerEmail: currentUser.email,
+              callId,
+              title: "مكالمة صوتية واردة - Call_me",
+              body: `اتصال من ${currentUser.email || currentUser.uid}`
+            })
+          });
+        }
+      } catch (e) {}
+    }
+
     signupBtn.onclick = async () => {
       try {
         setStatus("جاري إنشاء الحساب...");
@@ -157,6 +214,7 @@
 
     logoutBtn.onclick = async () => {
       await cleanupCall(false);
+      if (unsubIncomingCalls) { unsubIncomingCalls(); unsubIncomingCalls = null; }
       await signOut(auth);
     };
 
@@ -173,6 +231,7 @@
         userEmailEl.textContent = user.email;
         myUidEl.textContent = user.uid;
         await setDoc(doc(db, "users", user.uid), { email: user.email, updatedAt: Date.now() }, { merge: true });
+        await syncFcmTokenForUser(user.uid);
         listenForIncomingCalls(user.uid);
         setStatus("جاهز للاتصال.");
       } else {
@@ -239,6 +298,8 @@
           createdAt: Date.now()
         });
 
+        await notifyCallee(calleeId, callId);
+
         toggleCallControls(true);
         watchCallDocument(callRef);
         watchRemoteCandidates(callRef, "calleeCandidates");
@@ -249,7 +310,9 @@
     };
 
     function listenForIncomingCalls(myUid) {
-      const checkIncoming = async (snap) => {
+      if (unsubIncomingCalls) unsubIncomingCalls();
+
+      const checkIncoming = (snap) => {
         snap.docChanges().forEach((change) => {
           const data = change.doc.data();
           if (change.type !== "removed" && data.calleeId === myUid && data.status === "calling") {
@@ -261,7 +324,7 @@
         });
       };
 
-      onSnapshot(collection(db, "calls"), checkIncoming);
+      unsubIncomingCalls = onSnapshot(collection(db, "calls"), checkIncoming);
     }
 
     answerBtn.onclick = async () => {
