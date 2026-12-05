@@ -29,9 +29,10 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         requestRuntimePermissions();
-        fetchFcmToken();
 
         webView = findViewById(R.id.webview);
+        MyFirebaseMessagingService.targetWebView = webView;
+
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -52,6 +53,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        fetchFcmToken();
         webView.loadUrl(APP_URL);
     }
 
@@ -63,15 +65,24 @@ public class MainActivity extends AppCompatActivity {
                         return;
                     }
                     currentFcmToken = task.getResult();
+                    MyFirebaseMessagingService.latestToken = currentFcmToken;
                     sendTokenToWebView();
                 });
     }
 
     private void sendTokenToWebView() {
-        if (webView != null && currentFcmToken != null && !currentFcmToken.isEmpty()) {
-            String js = "window.androidFcmToken = '" + currentFcmToken + "';" +
-                        "localStorage.setItem('fcm_token', '" + currentFcmToken + "');" +
-                        "if (typeof onAndroidFcmToken === 'function') { onAndroidFcmToken('" + currentFcmToken + "'); }";
+        String tokenToSend = (currentFcmToken != null && !currentFcmToken.isEmpty())
+                ? currentFcmToken
+                : MyFirebaseMessagingService.latestToken;
+
+        if (webView != null && tokenToSend != null && !tokenToSend.isEmpty()) {
+            String safeToken = tokenToSend.replace("\\", "\\\\").replace("'", "\\'");
+            String js = "window.androidFcmToken = '" + safeToken + "';" +
+                        "window.__PENDING_FCM_TOKEN__ = '" + safeToken + "';" +
+                        "try { localStorage.setItem('fcm_token', '" + safeToken + "'); } catch (e) {}" +
+                        "try { localStorage.setItem('callme_fcm_token', '" + safeToken + "'); } catch (e) {}" +
+                        "if (typeof window.receiveFcmToken === 'function') { window.receiveFcmToken('" + safeToken + "'); }" +
+                        "if (typeof onAndroidFcmToken === 'function') { onAndroidFcmToken('" + safeToken + "'); }";
             webView.post(() -> webView.evaluateJavascript(js, null));
         }
     }
@@ -90,6 +101,14 @@ public class MainActivity extends AppCompatActivity {
                         new String[]{Manifest.permission.POST_NOTIFICATIONS}, 102);
             }
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (MyFirebaseMessagingService.targetWebView == webView) {
+            MyFirebaseMessagingService.targetWebView = null;
+        }
+        super.onDestroy();
     }
 
     @Override
