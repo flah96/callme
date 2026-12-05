@@ -1,8 +1,12 @@
 package com.flah96.callme;
 
+import android.app.AlertDialog;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Handler;
@@ -23,7 +27,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         FirebaseMessaging.getInstance().getToken()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful() && task.getResult() != null) {
-                        showTokenToast(task.getResult());
+                        copyAndShowToken(task.getResult());
                     }
                 });
     }
@@ -31,13 +35,32 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     @Override
     public void onNewToken(String token) {
         super.onNewToken(token);
-        showTokenToast(token);
+        copyAndShowToken(token);
     }
 
-    private void showTokenToast(String token) {
-        new Handler(Looper.getMainLooper()).post(() ->
-                Toast.makeText(getApplicationContext(), "FCM TOKEN: " + token, Toast.LENGTH_LONG).show()
-        );
+    private void copyAndShowToken(String token) {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard != null) {
+            ClipData clip = ClipData.newPlainText("FCM Token", token);
+            clipboard.setPrimaryClip(clip);
+        }
+
+        new Handler(Looper.getMainLooper()).post(() -> {
+            Toast.makeText(getApplicationContext(), "تم نسخ FCM Token إلى الحافظة", Toast.LENGTH_SHORT).show();
+            try {
+                new AlertDialog.Builder(getApplicationContext())
+                        .setTitle("FCM Registration Token")
+                        .setMessage(token)
+                        .setPositiveButton("نسخ مرة أخرى", (d, w) -> {
+                            if (clipboard != null) {
+                                clipboard.setPrimaryClip(ClipData.newPlainText("FCM Token", token));
+                            }
+                        })
+                        .setNegativeButton("إغلاق", null)
+                        .show();
+            } catch (Exception ignored) {
+            }
+        });
     }
 
     @Override
