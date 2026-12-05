@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "441174206674",
+    "project_id": "call-me-e2d2e",
+    "storage_bucket": "call-me-e2d2e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:441174206674:android:31498695a2a3603f98a50b",
+        "android_client_info": {
+          "package_name": "com.flah96.callme"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBITrRyVQ2-Uys_-yTxPeqslzmEEdIn0Jo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
