@@ -5,72 +5,207 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Call_me - اتصال صوتي</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
     body {
-      margin: 0; padding: 20px; background: #0f172a; color: #f8fafc;
-      display: flex; justify-content: center; align-items: center; min-height: 100vh;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background: #0a0a1a;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+      color: #f1f5f9;
     }
+
     .card {
-      width: 100%; max-width: 440px; background: #1e293b; border: 1px solid #334155;
-      border-radius: 16px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
-    h2, h3 { margin: 0 0 12px; }
-    p.note { font-size: 13px; color: #94a3b8; margin: 6px 0 14px; line-height: 1.5; }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #a5b4fc, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p.note {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
     input {
-      width: 100%; padding: 11px 12px; margin-bottom: 10px; border-radius: 10px;
-      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px;
+      width: 100%;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input::placeholder { color: rgba(255, 255, 255, 0.3); }
+    input:focus {
+      outline: none;
+      border-color: rgba(139, 92, 246, 0.5);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     button {
-      flex: 1; padding: 11px 14px; border: 0; border-radius: 10px; cursor: pointer;
-      font-weight: 600; font-size: 14px; background: #2563eb; color: #fff;
+      flex: 1;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: #fff;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
     }
-    button.secondary { background: #334155; }
-    button.danger { background: #dc2626; }
-    button:disabled { opacity: .5; cursor: not-allowed; }
+    button:active { transform: scale(0.97); }
+
+    button.primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+    button.primary:hover {
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    button.secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    button.danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.25);
+    }
+    button.danger:hover {
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
     .box {
-      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
-      padding: 10px 12px; margin: 10px 0; font-size: 13px; word-break: break-all;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.8;
+      word-break: break-all;
+      backdrop-filter: blur(10px);
     }
-    .status { font-size: 13px; color: #38bdf8; margin-top: 10px; min-height: 20px; }
+    .box strong { color: rgba(255, 255, 255, 0.7); }
+
+    .status {
+      font-size: 13px;
+      color: #818cf8;
+      margin-top: 16px;
+      min-height: 20px;
+      text-align: center;
+    }
+
     .hidden { display: none; }
+
+    .icon {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 16px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+      h2 { font-size: 1.3rem; }
+      .row { flex-direction: column; }
+      button { width: 100%; }
+      input { padding: 12px 14px; }
+    }
+
+    @media (min-width: 768px) {
+      .card { padding: 32px; }
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>Call_me الصوتية</h2>
+    <h2>📞 Call_me الصوتية</h2>
 
-    <!-- قسم تسجيل الدخول وإنشاء الحساب -->
+    <!-- قسم تسجيل الدخول -->
     <div id="authSection">
       <p class="note">سجّل حساباً جديداً أو ادخل بحسابك للبدء.</p>
-      <input type="email" id="emailInput" placeholder="البريد الإلكتروني" />
-      <input type="password" id="passwordInput" placeholder="كلمة المرور (6 أحرف فأكثر)" />
+      <input type="email" id="emailInput" placeholder="✉️ البريد الإلكتروني" />
+      <input type="password" id="passwordInput" placeholder="🔒 كلمة المرور (6 أحرف فأكثر)" />
       <div class="row">
-        <button id="signupBtn">إنشاء حساب</button>
+        <button id="signupBtn" class="primary">إنشاء حساب</button>
         <button id="loginBtn" class="secondary">دخول</button>
       </div>
     </div>
 
-    <!-- قسم المكالمات بعد تسجيل الدخول -->
+    <!-- قسم المكالمات -->
     <div id="callSection" class="hidden">
       <div class="box">
         <strong>حسابك:</strong> <span id="userEmail"></span><br />
-        <strong>معرّف الاتصال الخاص بك (UID):</strong><br />
+        <strong>معرّف الاتصال (UID):</strong><br />
         <span id="myUid"></span>
       </div>
-      <button id="copyUidBtn" class="secondary" style="width:100%; margin-bottom:12px;">نسخ معرّفك (UID)</button>
+      <button id="copyUidBtn" class="secondary" style="width:100%; margin-bottom:14px;">📋 نسخ معرّفك (UID)</button>
 
-      <input type="text" id="targetUidInput" placeholder="أدخل UID الشخص الذي تريد الاتصال به" />
+      <input type="text" id="targetUidInput" placeholder="🎯 أدخل UID الشخص الذي تريد الاتصال به" />
       <div class="row">
-        <button id="callBtn">بدء اتصال صوتي</button>
-        <button id="answerBtn" class="secondary" disabled>الرد على مكالمة واردة</button>
+        <button id="callBtn" class="primary">📞 بدء اتصال صوتي</button>
+        <button id="answerBtn" class="secondary" disabled>✅ الرد على مكالمة واردة</button>
       </div>
       <div class="row" style="margin-top:10px;">
-        <button id="muteBtn" class="secondary" disabled>كتم الميكروفون</button>
-        <button id="hangupBtn" class="danger" disabled>إنهاء المكالمة</button>
+        <button id="muteBtn" class="secondary" disabled>🔇 كتم الميكروفون</button>
+        <button id="hangupBtn" class="danger" disabled>📵 إنهاء المكالمة</button>
       </div>
 
-      <button id="logoutBtn" class="secondary" style="width:100%; margin-top:14px;">تسجيل الخروج</button>
+      <button id="logoutBtn" class="secondary" style="width:100%; margin-top:16px;">🚪 تسجيل الخروج</button>
     </div>
 
     <div id="statusText" class="status"></div>
@@ -88,7 +223,6 @@
       onSnapshot, collection, addDoc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // رابط خادم الإرسال الخلفي على Render لإرسال إشعارات FCM V1
     const PUSH_WEBHOOK_URL = "https://callme-bush.onrender.com/notify";
 
     const firebaseConfig = {
@@ -144,7 +278,6 @@
 
     const setStatus = (msg) => { statusText.textContent = msg; };
 
-    // استقبال FCM Token من تطبيق الأندرويد وحفظه في Firestore تحت UID المستخدم
     window.receiveFcmToken = async function(token) {
       if (!token) return;
       pendingFcmToken = token;
@@ -178,7 +311,6 @@
       try {
         const targetSnap = await getDoc(doc(db, "users", calleeId));
         const targetToken = targetSnap.exists() ? targetSnap.data().fcmToken : null;
-
         if (PUSH_WEBHOOK_URL && targetToken) {
           await fetch(PUSH_WEBHOOK_URL, {
             method: "POST",
@@ -397,7 +529,7 @@
       if (!localStream) return;
       isMuted = !isMuted;
       localStream.getAudioTracks().forEach(t => { t.enabled = !isMuted; });
-      muteBtn.textContent = isMuted ? "إلغاء الكتم" : "كتم الميكروفون";
+      muteBtn.textContent = isMuted ? "🔊 إلغاء الكتم" : "🔇 كتم الميكروفون";
     };
 
     hangupBtn.onclick = async () => {
@@ -429,10 +561,10 @@
       activeCallId = null;
       incomingCallDoc = null;
       isMuted = false;
-      muteBtn.textContent = "كتم الميكروفون";
+      muteBtn.textContent = "🔇 كتم الميكروفون";
       answerBtn.disabled = true;
       toggleCallControls(false);
     }
   </script>
 </body>
-</html>
+</html>   
