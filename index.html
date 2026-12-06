@@ -198,6 +198,72 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .history-card {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-size: 13px;
+    }
+
+    .history-item:hover {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .history-item.top-item {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(59, 130, 246, 0.09);
+    }
+
+    .history-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .history-code {
+      font-weight: 800;
+      color: #60a5fa;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+    }
+
+    .history-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 8px 4px;
+    }
+
     .call-stage {
       display: flex;
       flex-direction: column;
@@ -288,14 +354,6 @@
       border-bottom-left-radius: 4px;
     }
 
-    .msg audio {
-      width: 195px;
-      max-width: 100%;
-      height: 34px;
-      margin-top: 4px;
-      display: block;
-    }
-
     .msg-meta {
       font-size: 10.5px;
       opacity: 0.75;
@@ -303,7 +361,7 @@
       text-align: left;
     }
 
-    .msg-menu, .voice-draft-bar {
+    .msg-menu {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -312,16 +370,8 @@
       padding: 8px 10px;
       margin-bottom: 10px;
       font-size: 12px;
-    }
-
-    .msg-menu {
       background: rgba(239, 68, 68, 0.12);
       border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .voice-draft-bar {
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.35);
     }
 
     .chat-send-row {
@@ -336,25 +386,9 @@
       min-width: 0;
     }
 
-    .mic-btn {
-      width: auto;
-      padding: 13px 12px;
-      user-select: none;
-      touch-action: none;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #93c5fd;
-    }
-
-    .mic-btn.recording {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      border-color: #ef4444;
-      color: #fff;
-    }
-
     .chat-send-row .send-btn {
       width: auto;
-      padding: 13px 14px;
+      padding: 13px 16px;
     }
 
     .status {
@@ -406,6 +440,16 @@
         <button class="btn ghost" id="copyCodeBtn" style="padding:9px 12px; font-size:12.5px;">نسخ كود الاتصال</button>
       </div>
 
+      <div class="history-card">
+        <div class="history-header">
+          <span>السجل (آخر 5 متصلين)</span>
+          <span id="historyCount" style="color:var(--muted); font-size:11.5px;">0 / 5</span>
+        </div>
+        <div class="history-list" id="callHistoryList">
+          <div class="history-empty">لا يوجد متصلون في السجل بعد</div>
+        </div>
+      </div>
+
       <input class="field" type="text" maxlength="3" inputmode="numeric" id="targetCodeInput" placeholder="أدخل كود الطرف الآخر (3 أرقام)" />
 
       <div class="tabs">
@@ -425,15 +469,14 @@
           <button class="btn warn" id="answerBtn" disabled>رد</button>
         </div>
 
-        <div class="grid-2" style="margin-bottom:10px;">
+        <div style="margin-bottom:10px;">
           <button class="btn ghost" id="muteBtn" disabled>كتم الصوت</button>
-          <button class="btn ghost" id="speakerBtn" disabled>سماعة الأذن</button>
         </div>
 
         <button class="btn danger" id="hangupBtn" disabled style="margin-bottom:10px;">إنهاء المكالمة</button>
       </div>
 
-      <!-- قسم الرسائل النصية والصوتية -->
+      <!-- قسم الرسائل النصية -->
       <div id="chatTabPanel" class="hidden">
         <div class="chat-header-bar">
           <span id="chatPeerTitle" style="font-weight:700; color:#93c5fd;">اختر كوداً لفتح المحادثة</span>
@@ -451,21 +494,12 @@
           </div>
         </div>
 
-        <div id="voiceDraftBar" class="voice-draft-bar hidden">
-          <span id="voiceDraftLabel" style="color:#93c5fd; font-weight:600;">مقطع صوتي جاهز</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn" id="sendVoiceBtn" style="width:auto; padding:5px 12px; font-size:11.5px;">إرسال</button>
-            <button class="btn ghost" id="cancelVoiceBtn" style="width:auto; padding:5px 8px; font-size:11.5px;">إلغاء</button>
-          </div>
-        </div>
-
         <div class="chat-box" id="chatMessagesBox">
           <div style="text-align:center; color:var(--muted); font-size:12.5px; margin:auto;">أدخل كود من 3 أرقام لبدء المراسلة</div>
         </div>
 
         <div class="chat-send-row">
           <input class="field" type="text" id="chatMessageInput" placeholder="اكتب رسالة..." />
-          <button type="button" class="btn mic-btn" id="micRecordBtn" title="اضغط واستمر للتسجيل">مايك</button>
           <button type="button" class="btn send-btn" id="sendMsgBtn">إرسال</button>
         </div>
       </div>
@@ -485,13 +519,11 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
-      onSnapshot, collection, addDoc, query, orderBy, limit, getDocs
+      onSnapshot, collection, addDoc, query, orderBy, limit, getDocs, where
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import {
-      getStorage, ref as storageRef, uploadBytes, getDownloadURL
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const PUSH_WEBHOOK_URL = "https://callme-bush.onrender.com/notify";
+    const MAX_HISTORY_ITEMS = 5;
 
     const firebaseConfig = {
       apiKey: "AIzaSyCX5RCtXyTpJydKM_S-5PHS0MtpYYNZXVI",
@@ -517,7 +549,6 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const storage = getStorage(app);
 
     let currentUser = null;
     let myUsername = null;
@@ -537,19 +568,8 @@
     let selectedMessageId = null;
     let incomingCallDoc = null;
     let isMuted = false;
-    let useSpeaker = false;
     let timerInterval = null;
     let callSeconds = 0;
-
-    // حالة تسجيل الرسائل الصوتية
-    let mediaRecorder = null;
-    let recordChunks = [];
-    let recordStream = null;
-    let isRecordingVoice = false;
-    let recordTimer = null;
-    let recordSeconds = 0;
-    let pendingAudioBlob = null;
-    let pendingAudioDuration = 0;
 
     const headerTitle = document.getElementById("headerTitle");
     const authSection = document.getElementById("authSection");
@@ -563,6 +583,8 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const myCallCodeEl = document.getElementById("myCallCode");
     const copyCodeBtn = document.getElementById("copyCodeBtn");
+    const callHistoryList = document.getElementById("callHistoryList");
+    const historyCount = document.getElementById("historyCount");
     const targetCodeInput = document.getElementById("targetCodeInput");
 
     const callTabBtn = document.getElementById("callTabBtn");
@@ -573,7 +595,6 @@
     const callBtn = document.getElementById("callBtn");
     const answerBtn = document.getElementById("answerBtn");
     const muteBtn = document.getElementById("muteBtn");
-    const speakerBtn = document.getElementById("speakerBtn");
     const hangupBtn = document.getElementById("hangupBtn");
     const statusText = document.getElementById("statusText");
     const remoteAudio = document.getElementById("remoteAudio");
@@ -586,159 +607,113 @@
     const selectedMsgBar = document.getElementById("selectedMsgBar");
     const confirmDeleteMsgBtn = document.getElementById("confirmDeleteMsgBtn");
     const cancelSelectMsgBtn = document.getElementById("cancelSelectMsgBtn");
-    const voiceDraftBar = document.getElementById("voiceDraftBar");
-    const voiceDraftLabel = document.getElementById("voiceDraftLabel");
-    const sendVoiceBtn = document.getElementById("sendVoiceBtn");
-    const cancelVoiceBtn = document.getElementById("cancelVoiceBtn");
     const chatMessagesBox = document.getElementById("chatMessagesBox");
     const chatMessageInput = document.getElementById("chatMessageInput");
-    const micRecordBtn = document.getElementById("micRecordBtn");
     const sendMsgBtn = document.getElementById("sendMsgBtn");
 
     const setStatus = (msg) => { statusText.textContent = msg; };
 
-    function clearVoiceDraft() {
-      pendingAudioBlob = null;
-      pendingAudioDuration = 0;
-      voiceDraftBar.classList.add("hidden");
+    function getHistoryStorageKey() {
+      return currentUser ? `callme_history_${currentUser.uid}` : null;
     }
 
-    function stopRecordTimer() {
-      if (recordTimer) {
-        clearInterval(recordTimer);
-        recordTimer = null;
-      }
-    }
-
-    async function startVoiceRecording() {
-      if (isRecordingVoice || !currentUser) return;
-      if (!activeChatId || !activeChatPeer) {
-        await openChatWithCode(targetCodeInput.value.trim());
-      }
-      if (!activeChatId || !activeChatPeer) return;
-
-      clearVoiceDraft();
+    function loadHistoryList() {
+      const key = getHistoryStorageKey();
+      if (!key) return [];
       try {
-        recordStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        recordChunks = [];
-        recordSeconds = 0;
-        isRecordingVoice = true;
-        micRecordBtn.classList.add("recording");
-        micRecordBtn.textContent = "00:01";
-        setStatus("جاري التسجيل... أفلت الزر للإيقاف");
-
-        recordTimer = setInterval(() => {
-          recordSeconds++;
-          const m = String(Math.floor(recordSeconds / 60)).padStart(2, "0");
-          const s = String(recordSeconds % 60).padStart(2, "0");
-          micRecordBtn.textContent = `${m}:${s}`;
-        }, 1000);
-
-        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
-          ? "audio/webm;codecs=opus"
-          : (MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "");
-
-        mediaRecorder = mimeType
-          ? new MediaRecorder(recordStream, { mimeType })
-          : new MediaRecorder(recordStream);
-
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) {
-            recordChunks.push(e.data);
-          }
-        };
-
-        mediaRecorder.onstop = () => {
-          stopRecordTimer();
-          if (recordStream) {
-            recordStream.getTracks().forEach(t => t.stop());
-            recordStream = null;
-          }
-          micRecordBtn.classList.remove("recording");
-          micRecordBtn.textContent = "مايك";
-
-          const blobType = (mediaRecorder && mediaRecorder.mimeType) || "audio/webm";
-          const blob = new Blob(recordChunks, { type: blobType });
-          recordChunks = [];
-
-          if (blob.size > 200) {
-            pendingAudioBlob = blob;
-            pendingAudioDuration = Math.max(1, recordSeconds);
-            voiceDraftLabel.textContent = `مقطع صوتي (${pendingAudioDuration} ث)`;
-            voiceDraftBar.classList.remove("hidden");
-            setStatus("تم إيقاف التسجيل. اضغط إرسال لإرسال المقطع.");
-          } else {
-            setStatus("المقطع قصير جداً.");
-          }
-        };
-
-        mediaRecorder.start();
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.slice(0, MAX_HISTORY_ITEMS) : [];
       } catch (e) {
-        isRecordingVoice = false;
-        stopRecordTimer();
-        micRecordBtn.classList.remove("recording");
-        micRecordBtn.textContent = "مايك";
-        setStatus("تعذر الوصول للميكروفون: " + e.message);
+        return [];
       }
     }
 
-    function stopVoiceRecording() {
-      if (!isRecordingVoice) return;
-      isRecordingVoice = false;
-      stopRecordTimer();
+    function saveHistoryList(list) {
+      const key = getHistoryStorageKey();
+      if (!key) return;
       try {
-        if (mediaRecorder && mediaRecorder.state !== "inactive") {
-          mediaRecorder.stop();
-        }
+        localStorage.setItem(key, JSON.stringify(list.slice(0, MAX_HISTORY_ITEMS)));
       } catch (e) {}
     }
 
-    micRecordBtn.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      startVoiceRecording();
-    });
-    window.addEventListener("pointerup", stopVoiceRecording);
-    window.addEventListener("pointercancel", stopVoiceRecording);
+    function renderCallHistory() {
+      const list = loadHistoryList();
+      historyCount.textContent = `${list.length} / ${MAX_HISTORY_ITEMS}`;
+      callHistoryList.innerHTML = "";
 
-    cancelVoiceBtn.onclick = () => {
-      clearVoiceDraft();
-      setStatus("تم إلغاء المقطع الصوتي.");
-    };
-
-    sendVoiceBtn.onclick = async () => {
-      if (!currentUser || !pendingAudioBlob) return;
-      if (!activeChatId || !activeChatPeer) {
-        await openChatWithCode(targetCodeInput.value.trim());
+      if (!list.length) {
+        callHistoryList.innerHTML = '<div class="history-empty">لا يوجد متصلون في السجل بعد</div>';
+        return;
       }
-      if (!activeChatId || !activeChatPeer) return;
 
-      const blobToUpload = pendingAudioBlob;
-      const durationSec = pendingAudioDuration;
-      clearVoiceDraft();
+      list.forEach((entry, index) => {
+        const item = document.createElement("div");
+        item.className = `history-item${index === 0 ? " top-item" : ""}`;
+        const displayName = (entry.username || "").trim() || `مستخدم ${entry.code}`;
+        item.innerHTML = `
+          <span class="history-name">${escapeHtml(displayName)}</span>
+          <span class="history-code">${escapeHtml(entry.code)}</span>
+        `;
+        item.onclick = () => selectHistoryContact(entry);
+        callHistoryList.appendChild(item);
+      });
+    }
 
-      try {
-        setStatus("جاري إرسال المقطع الصوتي...");
-        const ext = blobToUpload.type.includes("mp4") ? "m4a" : "webm";
-        const filePath = `voice_messages/${activeChatId}/${Date.now()}_${currentUser.uid}.${ext}`;
-        const fileRef = storageRef(storage, filePath);
-        await uploadBytes(fileRef, blobToUpload, { contentType: blobToUpload.type });
-        const audioUrl = await getDownloadURL(fileRef);
+    function recordContactInHistory(contact, moveToTopOnly = false) {
+      if (!currentUser || !contact || !/^\d{3}$/.test(String(contact.code || ""))) return;
+      if (contact.uid && contact.uid === currentUser.uid) return;
 
-        await addDoc(collection(db, "chats", activeChatId, "messages"), {
-          type: "audio",
-          senderId: currentUser.uid,
-          senderName: myUsername || "",
-          senderCode: myCallCode || "",
-          receiverId: activeChatPeer.uid,
-          audioUrl,
-          duration: durationSec,
-          createdAt: Date.now()
-        });
-        setStatus("تم إرسال المقطع الصوتي.");
-      } catch (e) {
-        setStatus("تعذر إرسال المقطع الصوتي: " + e.message);
+      const cleanCode = String(contact.code).trim();
+      const currentList = loadHistoryList();
+      const existing = currentList.find((x) => x.code === cleanCode || (contact.uid && x.uid === contact.uid));
+
+      const updatedEntry = {
+        uid: (contact.uid || (existing && existing.uid) || "").trim(),
+        username: (contact.username || (existing && existing.username) || "").trim(),
+        code: cleanCode
+      };
+
+      const filtered = currentList.filter((x) => x.code !== cleanCode && (!updatedEntry.uid || x.uid !== updatedEntry.uid));
+      const nextList = [updatedEntry, ...filtered].slice(0, MAX_HISTORY_ITEMS);
+      saveHistoryList(nextList);
+      renderCallHistory();
+    }
+
+    async function selectHistoryContact(entry) {
+      if (!currentUser || !entry) return;
+      const cleanCode = String(entry.code || "").trim();
+      if (!/^\d{3}$/.test(cleanCode)) return;
+
+      let resolved = {
+        uid: entry.uid || "",
+        username: entry.username || "",
+        code: cleanCode
+      };
+
+      const latest = await resolveTargetUser(cleanCode);
+      if (latest) {
+        resolved = latest;
       }
-    };
+
+      recordContactInHistory(resolved, true);
+      targetCodeInput.value = resolved.code;
+      callPeerLabel.textContent = formatPeerDisplay(resolved.username, resolved.code);
+      chatPeerTitle.textContent = formatPeerDisplay(resolved.username, resolved.code);
+
+      if (resolved.uid && resolved.uid !== currentUser.uid) {
+        const newChatId = buildChatId(currentUser.uid, resolved.uid);
+        activeChatPeer = resolved;
+        if (activeChatId !== newChatId || !unsubChatMessages) {
+          if (unsubChatMessages) { unsubChatMessages(); unsubChatMessages = null; }
+          activeChatId = newChatId;
+          clearSelectedMessage();
+          subscribeToChatMessages(activeChatId, resolved);
+        }
+      }
+
+      setStatus(`تم تحديد ${formatPeerDisplay(resolved.username, resolved.code)} للاتصال والدردشة.`);
+    }
 
     function clearSelectedMessage() {
       selectedMessageId = null;
@@ -807,7 +782,6 @@
         msgsSnap.forEach((d) => deletions.push(deleteDoc(d.ref)));
         await Promise.all(deletions);
         clearSelectedMessage();
-        clearVoiceDraft();
         setStatus("تم حذف المحادثة بالكامل من الطرفين.");
       } catch (e) {
         setStatus("تعذر حذف المحادثة: " + e.message);
@@ -846,18 +820,6 @@
 
     callTabBtn.onclick = () => setActiveTab("call");
     chatTabBtn.onclick = () => setActiveTab("chat");
-
-    function setAndroidAudioMode(speaker) {
-      if (window.AndroidAudio && typeof window.AndroidAudio.setSpeakerphone === "function") {
-        try { window.AndroidAudio.setSpeakerphone(Boolean(speaker)); } catch (e) {}
-      }
-    }
-
-    function resetAndroidAudioMode() {
-      if (window.AndroidAudio && typeof window.AndroidAudio.resetAudio === "function") {
-        try { window.AndroidAudio.resetAudio(); } catch (e) {}
-      }
-    }
 
     function startTimer() {
       stopTimer();
@@ -919,6 +881,40 @@
       return { uid, username, code: clean };
     }
 
+    function subscribeToChatMessages(chatId, peerInfo) {
+      const msgsQuery = query(
+        collection(db, "chats", chatId, "messages"),
+        orderBy("createdAt", "asc"),
+        limit(100)
+      );
+
+      unsubChatMessages = onSnapshot(msgsQuery, (snap) => {
+        chatMessagesBox.innerHTML = "";
+        if (selectedMessageId && !snap.docs.some(d => d.id === selectedMessageId)) {
+          clearSelectedMessage();
+        }
+        if (snap.empty) {
+          chatMessagesBox.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:12.5px; margin:auto;">لا توجد رسائل بعد. ابدأ الكتابة الآن</div>';
+          return;
+        }
+        snap.forEach((docSnap) => {
+          const m = docSnap.data();
+          const isMine = m.senderId === currentUser.uid;
+          const item = document.createElement("div");
+          item.className = `msg ${isMine ? "mine" : "theirs"}${docSnap.id === selectedMessageId ? " selected" : ""}`;
+
+          item.innerHTML = `
+            <div>${escapeHtml(m.text || "")}</div>
+            <div class="msg-meta">${isMine ? "أنت" : escapeHtml(m.senderName || peerInfo.username || peerInfo.code)} • ${formatTimeShort(m.createdAt)}</div>
+          `;
+
+          attachLongPressToMessage(item, docSnap.id);
+          chatMessagesBox.appendChild(item);
+        });
+        chatMessagesBox.scrollTop = chatMessagesBox.scrollHeight;
+      });
+    }
+
     async function openChatWithCode(rawCode) {
       if (!currentUser) return;
       const clean = (rawCode || "").trim();
@@ -940,65 +936,27 @@
       const newChatId = buildChatId(currentUser.uid, targetInfo.uid);
       activeChatPeer = targetInfo;
       chatPeerTitle.textContent = formatPeerDisplay(targetInfo.username, targetInfo.code);
+      recordContactInHistory(targetInfo);
 
       if (activeChatId === newChatId && unsubChatMessages) return;
       if (unsubChatMessages) { unsubChatMessages(); unsubChatMessages = null; }
       activeChatId = newChatId;
       clearSelectedMessage();
-      clearVoiceDraft();
 
-      const msgsQuery = query(
-        collection(db, "chats", activeChatId, "messages"),
-        orderBy("createdAt", "asc"),
-        limit(100)
-      );
-
-      unsubChatMessages = onSnapshot(msgsQuery, (snap) => {
-        chatMessagesBox.innerHTML = "";
-        if (selectedMessageId && !snap.docs.some(d => d.id === selectedMessageId)) {
-          clearSelectedMessage();
-        }
-        if (snap.empty) {
-          chatMessagesBox.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:12.5px; margin:auto;">لا توجد رسائل بعد. ابدأ الكتابة أو التسجيل الآن</div>';
-          return;
-        }
-        snap.forEach((docSnap) => {
-          const m = docSnap.data();
-          const isMine = m.senderId === currentUser.uid;
-          const item = document.createElement("div");
-          item.className = `msg ${isMine ? "mine" : "theirs"}${docSnap.id === selectedMessageId ? " selected" : ""}`;
-
-          const contentHtml = m.type === "audio" && m.audioUrl
-            ? `<audio controls preload="metadata" src="${escapeHtml(m.audioUrl)}"></audio>`
-            : `<div>${escapeHtml(m.text || "")}</div>`;
-
-          item.innerHTML = `
-            ${contentHtml}
-            <div class="msg-meta">${isMine ? "أنت" : escapeHtml(m.senderName || targetInfo.username || targetInfo.code)} • ${formatTimeShort(m.createdAt)}</div>
-          `;
-          attachLongPressToMessage(item, docSnap.id);
-          chatMessagesBox.appendChild(item);
-        });
-        chatMessagesBox.scrollTop = chatMessagesBox.scrollHeight;
-      });
+      subscribeToChatMessages(activeChatId, targetInfo);
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     openChatBtn.onclick = () => openChatWithCode(targetCodeInput.value.trim());
 
-    sendMsgBtn.onclick = async () => {
-      if (pendingAudioBlob) {
-        await sendVoiceBtn.click();
-        return;
-      }
-
+    async function sendTextMessage() {
       if (!currentUser) return;
       const text = chatMessageInput.value.trim();
       if (!text) return;
@@ -1008,380 +966,356 @@
       }
       if (!activeChatId || !activeChatPeer) return;
 
+      recordContactInHistory(activeChatPeer);
+      chatMessageInput.value = "";
       try {
-        chatMessageInput.value = "";
         await addDoc(collection(db, "chats", activeChatId, "messages"), {
           type: "text",
+          text,
           senderId: currentUser.uid,
           senderName: myUsername || "",
           senderCode: myCallCode || "",
           receiverId: activeChatPeer.uid,
-          text,
           createdAt: Date.now()
         });
       } catch (e) {
         setStatus("تعذر إرسال الرسالة: " + e.message);
       }
-    };
+    }
 
+    sendMsgBtn.onclick = sendTextMessage;
     chatMessageInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
-        sendMsgBtn.click();
+        sendTextMessage();
       }
     });
 
-    window.receiveFcmToken = async function(token) {
-      if (!token) return;
-      pendingFcmToken = token;
-      try { localStorage.setItem("callme_fcm_token", token); } catch (e) {}
-      if (currentUser) {
-        try {
-          await setDoc(doc(db, "users", currentUser.uid), {
-            fcmToken: token,
-            tokenUpdatedAt: Date.now()
-          }, { merge: true });
-        } catch (e) {}
+    copyCodeBtn.onclick = async () => {
+      if (!myCallCode) return;
+      try {
+        await navigator.clipboard.writeText(myCallCode);
+        setStatus("تم نسخ كود الاتصال: " + myCallCode);
+      } catch (e) {
+        setStatus("كود اتصالك: " + myCallCode);
       }
     };
 
-    async function syncFcmTokenForUser(userId) {
-      let tokenToSave = pendingFcmToken;
-      if (!tokenToSave) {
-        try { tokenToSave = localStorage.getItem("callme_fcm_token"); } catch (e) {}
-      }
-      if (tokenToSave && userId) {
-        try {
-          await setDoc(doc(db, "users", userId), {
-            fcmToken: tokenToSave,
-            tokenUpdatedAt: Date.now()
-          }, { merge: true });
-        } catch (e) {}
-      }
-    }
-
-    async function notifyCallee(calleeId, callId) {
-      try {
-        const targetSnap = await getDoc(doc(db, "users", calleeId));
-        const targetToken = targetSnap.exists() ? targetSnap.data().fcmToken : null;
-        if (PUSH_WEBHOOK_URL && targetToken) {
-          const senderLabel = formatPeerDisplay(myUsername, myCallCode);
-          await fetch(PUSH_WEBHOOK_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              token: targetToken,
-              calleeId,
-              callerId: currentUser.uid,
-              callerName: myUsername || "",
-              callerCode: myCallCode || "",
-              callId,
-              title: "مكالمة صوتية واردة - Call_me",
-              body: `اتصال من ${senderLabel}`
-            })
-          });
-        }
-      } catch (e) {}
-    }
-
     signupBtn.onclick = async () => {
+      const uname = usernameInput.value.trim();
       if (signupNameWrap.classList.contains("hidden")) {
         signupNameWrap.classList.remove("hidden");
         usernameInput.focus();
-        setStatus("أدخل اسم المستخدم ثم البريد الإلكتروني وكلمة المرور.");
-        return;
+        return setStatus("أدخل اسم المستخدم ثم اضغط حساب جديد مرة أخرى.");
       }
-
-      const typedName = usernameInput.value.trim();
-      if (!typedName) {
-        usernameInput.focus();
-        return setStatus("يرجى إدخال اسم المستخدم.");
-      }
-
+      if (!uname) return setStatus("يرجى إدخال اسم المستخدم.");
       try {
-        pendingSignupUsername = typedName;
         setStatus("جاري إنشاء الحساب...");
+        pendingSignupUsername = uname;
         await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
-        setStatus("تم إنشاء الحساب بنجاح.");
       } catch (e) {
         pendingSignupUsername = null;
-        setStatus("خطأ: " + e.message);
+        setStatus(e.message);
       }
     };
 
     loginBtn.onclick = async () => {
-      signupNameWrap.classList.add("hidden");
       try {
         setStatus("جاري تسجيل الدخول...");
         await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
-      } catch (e) { setStatus("خطأ: " + e.message); }
+      } catch (e) {
+        setStatus(e.message);
+      }
     };
 
     logoutBtn.onclick = async () => {
-      stopVoiceRecording();
       await cleanupCall(false);
-      if (unsubChatMessages) { unsubChatMessages(); unsubChatMessages = null; }
       if (unsubIncomingCalls) { unsubIncomingCalls(); unsubIncomingCalls = null; }
+      if (unsubChatMessages) { unsubChatMessages(); unsubChatMessages = null; }
       activeChatId = null;
       activeChatPeer = null;
       clearSelectedMessage();
-      clearVoiceDraft();
       await signOut(auth);
     };
 
-    copyCodeBtn.onclick = async () => {
-      if (!myCallCode) return;
-      await navigator.clipboard.writeText(myCallCode);
-      setStatus(`تم نسخ الكود: ${myCallCode}`);
+    async function saveFcmTokenIfNeeded(uid) {
+      const token = pendingFcmToken || window.__PENDING_FCM_TOKEN__;
+      if (!uid || !token) return;
+      try {
+        await setDoc(doc(db, "users", uid), { fcmToken: token }, { merge: true });
+        pendingFcmToken = null;
+      } catch (e) {}
+    }
+
+    window.registerFcmToken = async function(token) {
+      if (!token) return;
+      pendingFcmToken = token;
+      window.__PENDING_FCM_TOKEN__ = token;
+      if (currentUser) await saveFcmTokenIfNeeded(currentUser.uid);
     };
+
+    async function sendPushNotification(targetUid, title, body, callId) {
+      if (!PUSH_WEBHOOK_URL || !targetUid) return;
+      try {
+        await fetch(PUSH_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            targetUid,
+            title: title || "مكالمة واردة",
+            body: body || "لديك مكالمة واردة على Call_me",
+            callId: callId || "",
+            callerCode: myCallCode || "",
+            callerName: myUsername || ""
+          })
+        });
+      } catch (e) {}
+    }
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (user) {
         authSection.classList.add("hidden");
         mainSection.classList.remove("hidden");
-
         const userRef = doc(db, "users", user.uid);
-        const userSnap = await getDoc(userRef);
-        const savedName = userSnap.exists() ? (userSnap.data().username || "") : "";
-        myUsername = pendingSignupUsername || savedName || user.email.split("@")[0];
-        pendingSignupUsername = null;
+        const snap = await getDoc(userRef);
+        const existingData = snap.exists() ? snap.data() : {};
 
+        myUsername = (pendingSignupUsername || existingData.username || "").trim();
+        pendingSignupUsername = null;
         myCallCode = await ensureCallCodeForUser(user.uid);
         myCallCodeEl.textContent = myCallCode;
-        headerTitle.textContent = myUsername;
+        headerTitle.textContent = myUsername ? `Call_me · ${myUsername}` : "Call_me";
 
         await setDoc(userRef, {
+          email: user.email,
           username: myUsername,
           callCode: myCallCode,
           updatedAt: Date.now()
         }, { merge: true });
 
-        await syncFcmTokenForUser(user.uid);
+        await saveFcmTokenIfNeeded(user.uid);
+        renderCallHistory();
         listenForIncomingCalls(user.uid);
-        setStatus("متصل وجاهز.");
+        setStatus("جاهز للاتصال والدردشة.");
       } else {
         myUsername = null;
         myCallCode = null;
-        headerTitle.textContent = "Call_me";
         myCallCodeEl.textContent = "---";
-        mainSection.classList.add("hidden");
+        headerTitle.textContent = "Call_me";
+        callHistoryList.innerHTML = '<div class="history-empty">لا يوجد متصلون في السجل بعد</div>';
+        historyCount.textContent = `0 / ${MAX_HISTORY_ITEMS}`;
         authSection.classList.remove("hidden");
-        setStatus("");
+        mainSection.classList.add("hidden");
+        callPeerLabel.textContent = "جاهز للاتصال";
+        setStatus("سجّل الدخول أو أنشئ حساباً.");
       }
     });
 
-    async function initLocalAudio() {
-      if (!localStream) {
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true,
-            channelCount: 1,
-            sampleRate: 48000
-          },
-          video: false
-        });
-      }
-      useSpeaker = false;
-      speakerBtn.textContent = "سماعة الأذن";
-      setAndroidAudioMode(false);
-      return localStream;
-    }
-
-    function preferOpusHighQuality(sdp) {
-      return sdp.replace(
-        "a=fmtp:111 minptime=10;useinbandfec=1",
-        "a=fmtp:111 minptime=10;useinbandfec=1;stereo=0;maxaveragebitrate=64000"
-      );
-    }
-
-    function createPeerConnection(callRef, isCaller) {
+    function createPeerConnection() {
       const peer = new RTCPeerConnection(rtcConfig);
-      localStream.getTracks().forEach(track => peer.addTrack(track, localStream));
+      const remoteStream = new MediaStream();
+      remoteAudio.srcObject = remoteStream;
 
-      peer.ontrack = async (event) => {
-        remoteAudio.srcObject = event.streams[0];
-        try { await remoteAudio.play(); } catch (e) {}
-        setAndroidAudioMode(useSpeaker);
-        startTimer();
-        setStatus("الصوت متصل.");
+      if (localStream) {
+        localStream.getTracks().forEach((track) => peer.addTrack(track, localStream));
+      }
+
+      peer.ontrack = (event) => {
+        event.streams[0].getTracks().forEach((track) => remoteStream.addTrack(track));
+        remoteAudio.play().catch(() => {});
       };
 
-      const candidatesCol = collection(callRef, isCaller ? "callerCandidates" : "calleeCandidates");
-      peer.onicecandidate = async (event) => {
-        if (event.candidate) {
-          await addDoc(candidatesCol, event.candidate.toJSON());
-        }
-      };
-
-      peer.oniceconnectionstatechange = () => {
-        if (peer.iceConnectionState === "failed") {
-          setStatus("تعذر عبور الصوت بين الشبكتين (يلزم خادم TURN).");
+      peer.onconnectionstatechange = () => {
+        if (peer.connectionState === "connected") {
+          setStatus("المكالمة متصلة.");
+          startTimer();
+        } else if (["failed", "disconnected", "closed"].includes(peer.connectionState)) {
+          cleanupCall(true);
         }
       };
 
       return peer;
     }
 
+    async function ensureMicrophone() {
+      if (localStream) return localStream;
+      localStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false
+      });
+      return localStream;
+    }
+
+    function listenForIncomingCalls(myUid) {
+      if (unsubIncomingCalls) unsubIncomingCalls();
+      const q = query(collection(db, "calls"), where("calleeId", "==", myUid));
+      unsubIncomingCalls = onSnapshot(q, (snapshot) => {
+        snapshot.docChanges().forEach(async (change) => {
+          const data = change.doc.data();
+          if ((change.type === "added" || change.type === "modified") && data.status === "calling" && !activeCallId) {
+            incomingCallDoc = change.doc;
+            const peerText = formatPeerDisplay(data.callerName, data.callerCode);
+            recordContactInHistory({
+              uid: data.callerId || "",
+              username: data.callerName || "",
+              code: data.callerCode || ""
+            });
+            callPeerLabel.textContent = peerText;
+            answerBtn.disabled = false;
+            hangupBtn.disabled = false;
+            setStatus(`مكالمة واردة من ${peerText}`);
+            setActiveTab("call");
+          }
+          if (change.type === "modified" && data.status === "ended" && activeCallId === change.doc.id) {
+            await cleanupCall(false);
+            setStatus("تم إنهاء المكالمة.");
+          }
+        });
+      });
+    }
+
     callBtn.onclick = async () => {
-      const rawTarget = targetCodeInput.value.trim();
-      if (!/^\d{3}$/.test(rawTarget)) return setStatus("أدخل كوداً صحيحاً من 3 أرقام.");
+      const targetInfo = await resolveTargetUser(targetCodeInput.value);
+      if (!targetInfo) return setStatus("أدخل كوداً صحيحاً من 3 أرقام.");
+      if (targetInfo.uid === currentUser.uid) return setStatus("لا يمكنك الاتصال بنفس الكود.");
 
       try {
-        setStatus("جاري التحقق من الكود...");
-        const targetInfo = await resolveTargetUser(rawTarget);
-        if (!targetInfo) return setStatus("الكود غير موجود.");
-        const calleeId = targetInfo.uid;
-        if (calleeId === currentUser.uid) return setStatus("لا يمكن الاتصال بنفس الحساب.");
+        recordContactInHistory(targetInfo);
+        setStatus("جاري تجهيز المكالمة...");
+        await ensureMicrophone();
+        pc = createPeerConnection();
 
-        setStatus("جاري تجهيز الميكروفون...");
-        await initLocalAudio();
-        const callId = `${currentUser.uid}_${calleeId}_${Date.now()}`;
-        activeCallId = callId;
-        const callRef = doc(db, "calls", callId);
+        const peerDisplay = formatPeerDisplay(targetInfo.username, targetInfo.code);
+        callPeerLabel.textContent = peerDisplay;
 
-        pc = createPeerConnection(callRef, true);
+        const callDocRef = doc(collection(db, "calls"));
+        activeCallId = callDocRef.id;
+
+        const callerCandidatesCol = collection(callDocRef, "callerCandidates");
+        const calleeCandidatesCol = collection(callDocRef, "calleeCandidates");
+
+        pc.onicecandidate = (event) => {
+          if (event.candidate) addDoc(callerCandidatesCol, event.candidate.toJSON());
+        };
+
         const offer = await pc.createOffer();
-        offer.sdp = preferOpusHighQuality(offer.sdp);
         await pc.setLocalDescription(offer);
 
-        await setDoc(callRef, {
+        await setDoc(callDocRef, {
           callerId: currentUser.uid,
           callerName: myUsername || "",
           callerCode: myCallCode || "",
-          calleeId,
+          calleeId: targetInfo.uid,
+          calleeName: targetInfo.username || "",
+          calleeCode: targetInfo.code,
           status: "calling",
           offer: { type: offer.type, sdp: offer.sdp },
           createdAt: Date.now()
         });
 
-        await notifyCallee(calleeId, callId);
+        await sendPushNotification(
+          targetInfo.uid,
+          "مكالمة واردة",
+          `اتصال من ${formatPeerDisplay(myUsername, myCallCode)}`,
+          callDocRef.id
+        );
 
-        callPeerLabel.textContent = formatPeerDisplay(targetInfo.username, targetInfo.code);
-        toggleCallControls(true);
-        watchCallDocument(callRef);
-        watchRemoteCandidates(callRef, "calleeCandidates");
-        setStatus("جاري الاتصال...");
-      } catch (e) {
-        setStatus("خطأ: " + e.message);
-      }
-    };
+        callBtn.disabled = true;
+        hangupBtn.disabled = false;
+        muteBtn.disabled = false;
+        setStatus(`جاري الاتصال بـ ${peerDisplay}...`);
 
-    function listenForIncomingCalls(myUid) {
-      if (unsubIncomingCalls) unsubIncomingCalls();
-
-      const checkIncoming = (snap) => {
-        snap.docChanges().forEach(async (change) => {
-          const data = change.doc.data();
-          if (change.type !== "removed" && data.calleeId === myUid && data.status === "calling") {
-            let callerName = data.callerName || "";
-            let callerCode = data.callerCode || "";
-
-            if (!callerName && data.callerId) {
-              try {
-                const callerSnap = await getDoc(doc(db, "users", data.callerId));
-                if (callerSnap.exists()) {
-                  callerName = callerSnap.data().username || "";
-                  if (!callerCode) callerCode = callerSnap.data().callCode || "";
-                }
-              } catch (e) {}
-            }
-
-            incomingCallDoc = { id: change.doc.id, ref: change.doc.ref, data: { ...data, callerName, callerCode } };
-            answerBtn.disabled = false;
-            hangupBtn.disabled = false;
-            callPeerLabel.textContent = formatPeerDisplay(callerName, callerCode);
-            setStatus("مكالمة واردة...");
+        unsubCallDoc = onSnapshot(callDocRef, async (snap) => {
+          const data = snap.data();
+          if (!data) return;
+          if (data.answer && pc && !pc.currentRemoteDescription) {
+            await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
+            setStatus("تم الرد، جاري ربط الصوت...");
+          }
+          if (data.status === "ended") {
+            await cleanupCall(false);
+            setStatus("تم إنهاء المكالمة.");
           }
         });
-      };
 
-      unsubIncomingCalls = onSnapshot(collection(db, "calls"), checkIncoming);
-    }
+        unsubCalleeCandidates = onSnapshot(calleeCandidatesCol, (snap) => {
+          snap.docChanges().forEach((change) => {
+            if (change.type === "added" && pc) {
+              pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
+            }
+          });
+        });
+      } catch (e) {
+        setStatus("خطأ في الاتصال: " + e.message);
+        await cleanupCall(false);
+      }
+    };
 
     answerBtn.onclick = async () => {
       if (!incomingCallDoc) return;
-      try {
-        setActiveTab("call");
-        setStatus("جاري فتح المكالمة...");
-        await initLocalAudio();
-        const { ref, data } = incomingCallDoc;
-        activeCallId = incomingCallDoc.id;
-        answerBtn.disabled = true;
+      const callDocRef = incomingCallDoc.ref;
+      const data = incomingCallDoc.data();
 
+      try {
+        recordContactInHistory({
+          uid: data.callerId || "",
+          username: data.callerName || "",
+          code: data.callerCode || ""
+        });
+        setStatus("جاري الرد على المكالمة...");
+        await ensureMicrophone();
+        pc = createPeerConnection();
+        activeCallId = callDocRef.id;
         callPeerLabel.textContent = formatPeerDisplay(data.callerName, data.callerCode);
 
-        pc = createPeerConnection(ref, false);
+        const callerCandidatesCol = collection(callDocRef, "callerCandidates");
+        const calleeCandidatesCol = collection(callDocRef, "calleeCandidates");
+
+        pc.onicecandidate = (event) => {
+          if (event.candidate) addDoc(calleeCandidatesCol, event.candidate.toJSON());
+        };
+
         await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
         const answer = await pc.createAnswer();
-        answer.sdp = preferOpusHighQuality(answer.sdp);
         await pc.setLocalDescription(answer);
 
-        await updateDoc(ref, {
-          status: "connected",
-          answer: { type: answer.type, sdp: answer.sdp }
+        await updateDoc(callDocRef, {
+          answer: { type: answer.type, sdp: answer.sdp },
+          status: "answered"
         });
 
-        toggleCallControls(true);
-        watchCallDocument(ref);
-        watchRemoteCandidates(ref, "callerCandidates");
-        incomingCallDoc = null;
-      } catch (e) {
-        setStatus("خطأ أثناء الرد: " + e.message);
-      }
-    };
+        answerBtn.disabled = true;
+        callBtn.disabled = true;
+        hangupBtn.disabled = false;
+        muteBtn.disabled = false;
 
-    function watchCallDocument(callRef) {
-      if (unsubCallDoc) unsubCallDoc();
-      unsubCallDoc = onSnapshot(callRef, async (snap) => {
-        if (!snap.exists()) {
-          setStatus("انتهت المكالمة.");
-          await cleanupCall(false);
-          return;
-        }
-        const data = snap.data();
-        if (data.status === "ended") {
-          setStatus("أنهى الطرف الآخر المكالمة.");
-          await cleanupCall(false);
-          return;
-        }
-        if (data.answer && pc && !pc.currentRemoteDescription) {
-          await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
-        }
-      });
-    }
-
-    function watchRemoteCandidates(callRef, subColName) {
-      if (subColName === "calleeCandidates" && unsubCalleeCandidates) unsubCalleeCandidates();
-      if (subColName === "callerCandidates" && unsubCallerCandidates) unsubCallerCandidates();
-
-      const unsub = onSnapshot(collection(callRef, subColName), (snap) => {
-        snap.docChanges().forEach(async (change) => {
-          if (change.type === "added" && pc) {
-            try {
-              await pc.addIceCandidate(new RTCIceCandidate(change.doc.data()));
-            } catch (e) {}
+        unsubCallDoc = onSnapshot(callDocRef, async (snap) => {
+          const updated = snap.data();
+          if (updated && updated.status === "ended") {
+            await cleanupCall(false);
+            setStatus("تم إنهاء المكالمة.");
           }
         });
-      });
 
-      if (subColName === "calleeCandidates") unsubCalleeCandidates = unsub;
-      else unsubCallerCandidates = unsub;
-    }
+        unsubCallerCandidates = onSnapshot(callerCandidatesCol, (snap) => {
+          snap.docChanges().forEach((change) => {
+            if (change.type === "added" && pc) {
+              pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
+            }
+          });
+        });
+      } catch (e) {
+        setStatus("خطأ أثناء الرد: " + e.message);
+        await cleanupCall(false);
+      }
+    };
 
     muteBtn.onclick = () => {
       if (!localStream) return;
       isMuted = !isMuted;
-      localStream.getAudioTracks().forEach(t => { t.enabled = !isMuted; });
+      localStream.getAudioTracks().forEach((t) => (t.enabled = !isMuted));
       muteBtn.textContent = isMuted ? "إلغاء الكتم" : "كتم الصوت";
-    };
-
-    speakerBtn.onclick = () => {
-      useSpeaker = !useSpeaker;
-      speakerBtn.textContent = useSpeaker ? "مكبر الصوت" : "سماعة الأذن";
-      setAndroidAudioMode(useSpeaker);
     };
 
     hangupBtn.onclick = async () => {
@@ -1389,39 +1323,32 @@
       setStatus("تم إنهاء المكالمة.");
     };
 
-    function toggleCallControls(inCall) {
-      callBtn.disabled = inCall;
-      muteBtn.disabled = !inCall;
-      speakerBtn.disabled = !inCall;
-      hangupBtn.disabled = !inCall && !incomingCallDoc;
-    }
-
-    async function cleanupCall(updateRemote) {
+    async function cleanupCall(notifyRemote) {
       stopTimer();
-      resetAndroidAudioMode();
       if (unsubCallDoc) { unsubCallDoc(); unsubCallDoc = null; }
       if (unsubCallerCandidates) { unsubCallerCandidates(); unsubCallerCandidates = null; }
       if (unsubCalleeCandidates) { unsubCalleeCandidates(); unsubCalleeCandidates = null; }
 
-      if (activeCallId && updateRemote) {
-        try { await deleteDoc(doc(db, "calls", activeCallId)); } catch (e) {}
+      if (notifyRemote && activeCallId) {
+        try { await updateDoc(doc(db, "calls", activeCallId), { status: "ended" }); } catch (e) {}
       }
 
       if (pc) { pc.close(); pc = null; }
       if (localStream) {
-        localStream.getTracks().forEach(t => t.stop());
+        localStream.getTracks().forEach((t) => t.stop());
         localStream = null;
       }
+
       remoteAudio.srcObject = null;
       activeCallId = null;
       incomingCallDoc = null;
       isMuted = false;
-      useSpeaker = false;
       muteBtn.textContent = "كتم الصوت";
-      speakerBtn.textContent = "سماعة الأذن";
       callPeerLabel.textContent = "جاهز للاتصال";
+      callBtn.disabled = false;
       answerBtn.disabled = true;
-      toggleCallControls(false);
+      muteBtn.disabled = true;
+      hangupBtn.disabled = true;
     }
   </script>
 </body>
