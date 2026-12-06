@@ -6,16 +6,16 @@
   <title>Call_me</title>
   <style>
     :root {
-      --bg: #0b111e;
-      --surface: #111827;
-      --surface-2: #172033;
+      --bg: #0c1322;
+      --card: #131d31;
+      --card-soft: #192640;
       --border: rgba(148, 163, 184, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.16);
-      --danger: #dc2626;
-      --warn: #d97706;
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.16);
+      --red: #dc2626;
+      --amber: #d97706;
     }
 
     * {
@@ -28,52 +28,55 @@
       margin: 0;
       min-height: 100dvh;
       background:
-        radial-gradient(circle at 50% -15%, rgba(37, 99, 235, 0.22), transparent 50%),
+        radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.2), transparent 52%),
         var(--bg);
       color: var(--text);
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
     }
 
-    .app {
+    .shell {
       width: 100%;
       max-width: 420px;
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+      align-self: flex-start;
     }
 
-    .brand {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding-bottom: 14px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
-    .brand-left {
+    .user-head {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
-    .logo {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    .badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
-    .brand h1 {
+    .user-title {
       margin: 0;
       font-size: 18px;
       font-weight: 700;
@@ -82,140 +85,87 @@
       text-overflow: ellipsis;
     }
 
-    .brand span {
+    .user-sub {
       font-size: 11.5px;
       color: var(--muted);
     }
 
-    .pill {
-      font-size: 10.5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.28);
-      font-weight: 700;
+    .code-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
       flex-shrink: 0;
     }
 
-    .field {
-      width: 100%;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
-    .field:focus {
-      border-color: #3b82f6;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 12px 14px;
-      border: 0;
-      border-radius: 13px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-      transition: transform 0.1s, opacity 0.15s;
-    }
-
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
-    .btn.ghost {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .btn.danger {
-      background: linear-gradient(135deg, #ef4444, var(--danger));
-    }
-    .btn.warn {
-      background: linear-gradient(135deg, #f59e0b, var(--warn));
-    }
-
-    .my-code-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .my-code-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .my-code-label {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .code-value {
-      font-size: 21px;
+    .code-num {
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       color: #60a5fa;
       font-variant-numeric: tabular-nums;
     }
 
-    .panel-card {
-      background: var(--surface-2);
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn.primary {
+      background: var(--blue-soft);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+
+    .mini-btn.danger {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .section {
+      background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px;
       margin-bottom: 12px;
     }
 
-    .panel-top {
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
     }
 
-    .panel-title {
+    .section-title {
       font-size: 13px;
       font-weight: 700;
       color: #e2e8f0;
     }
 
-    .panel-badge {
+    .section-note {
       font-size: 11px;
       color: var(--muted);
-      background: rgba(15, 23, 42, 0.65);
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
     }
 
-    .plus-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
+    .add-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
       border: 1px solid rgba(59, 130, 246, 0.35);
-      background: var(--accent-soft);
+      background: var(--blue-soft);
       color: #60a5fa;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       line-height: 1;
       cursor: pointer;
@@ -223,172 +173,221 @@
       place-items: center;
     }
 
-    .inline-bar {
+    .input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: #3b82f6;
+    }
+
+    .input.spaced {
+      margin-bottom: 10px;
+    }
+
+    .row-form {
       display: flex;
       gap: 6px;
       align-items: center;
       margin-bottom: 10px;
     }
 
-    .inline-bar .field {
-      margin-bottom: 0;
-      padding: 9px 11px;
-      font-size: 13px;
-      background: var(--surface);
+    .row-form .input {
       flex: 1;
       min-width: 0;
+      padding: 9px 11px;
+      font-size: 13px;
     }
 
-    .context-menu {
+    .menu-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       padding: 8px 10px;
       margin-bottom: 10px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.85);
+      background: var(--card);
       border: 1px solid rgba(59, 130, 246, 0.35);
       font-size: 12px;
+      flex-wrap: wrap;
     }
 
-    .contact-scroll {
+    .menu-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .list-box {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 156px;
+      max-height: 144px;
       overflow-y: auto;
       user-select: none;
     }
 
-    .contact-tile {
+    .person-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 8px 10px;
-      border-radius: 13px;
-      background: var(--surface);
+      border-radius: 12px;
+      background: var(--card);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
     }
 
-    .contact-tile:hover {
-      background: rgba(30, 41, 59, 0.95);
-    }
-
-    .contact-tile.active-tile {
+    .person-item.picked {
       border-color: rgba(59, 130, 246, 0.55);
       background: rgba(37, 99, 235, 0.12);
     }
 
-    .tile-left {
+    .person-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      flex-shrink: 0;
-      background: rgba(59, 130, 246, 0.16);
+    .avatar-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--blue-soft);
       color: #93c5fd;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
-    .tile-name {
+    .person-name {
       font-size: 13px;
       font-weight: 600;
-      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .tile-code {
+    .person-code {
       font-size: 12px;
       font-weight: 700;
       color: #60a5fa;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 1px;
       flex-shrink: 0;
     }
 
-    .empty-msg {
+    .placeholder-text {
       text-align: center;
       color: var(--muted);
       font-size: 12px;
-      padding: 10px 6px;
+      padding: 8px 4px;
     }
 
-    .tabs {
+    .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: var(--surface-2);
+      background: var(--card-soft);
       border: 1px solid var(--border);
       padding: 4px;
       border-radius: 14px;
       margin-bottom: 12px;
     }
 
-    .tab-btn {
+    .mode-btn {
       padding: 9px;
       border: 0;
-      border-radius: 11px;
+      border-radius: 10px;
       background: transparent;
       color: var(--muted);
-      font-weight: 700;
       font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .tab-btn.active {
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
+    .mode-btn.active {
+      background: var(--blue);
       color: #fff;
     }
 
-    .call-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 108px;
-      padding: 14px 12px;
-      margin-bottom: 10px;
-      border-radius: 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--blue);
     }
 
-    .center-label {
-      font-size: 14.5px;
-      font-weight: 700;
+    .btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .btn.secondary {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
       color: var(--text);
     }
 
-    .timer {
-      font-variant-numeric: tabular-nums;
-      font-size: 21px;
-      font-weight: 700;
-      margin-top: 6px;
-      color: #93c5fd;
+    .btn.danger {
+      background: var(--red);
     }
 
-    .chat-header-bar {
+    .btn.amber {
+      background: var(--amber);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .call-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .call-peer {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .call-clock {
+      margin-top: 6px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #93c5fd;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chat-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      background: var(--surface-2);
+      gap: 8px;
+      background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 9px 11px;
@@ -396,297 +395,265 @@
       font-size: 12.5px;
     }
 
-    .chat-actions-inline {
-      display: flex;
-      gap: 6px;
-    }
-
-    .chat-box {
-      height: 220px;
+    .messages-area {
+      height: 310px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: 12px;
+      padding: 11px;
       margin-bottom: 8px;
       border-radius: 16px;
-      background: var(--surface-2);
+      background: var(--card-soft);
       border: 1px solid var(--border);
       user-select: none;
     }
 
-    .msg {
-      max-width: 84%;
-      padding: 9px 12px;
-      border-radius: 14px;
+    .bubble {
+      max-width: 82%;
+      padding: 8px 11px;
+      border-radius: 13px;
       font-size: 13px;
       line-height: 1.45;
       word-break: break-word;
       cursor: pointer;
     }
 
-    .msg.selected {
+    .bubble.selected {
       box-shadow: 0 0 0 2px #ef4444;
     }
 
-    .msg.mine {
+    .bubble.me {
       align-self: flex-start;
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      background: var(--blue);
       color: #fff;
-      border-bottom-right-radius: 4px;
     }
 
-    .msg.theirs {
+    .bubble.other {
       align-self: flex-end;
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      border-bottom-left-radius: 4px;
     }
 
-    .msg-meta {
+    .bubble-time {
       font-size: 10px;
-      opacity: 0.75;
-      margin-top: 4px;
+      opacity: 0.72;
+      margin-top: 3px;
       text-align: left;
     }
 
-    .msg-menu {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-      font-size: 12px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .chat-send-row {
+    .composer {
       display: flex;
       gap: 6px;
       align-items: center;
+      margin-bottom: 10px;
     }
 
-    .chat-send-row .field {
-      margin-bottom: 0;
+    .composer .input {
       flex: 1;
       min-width: 0;
     }
 
-    .chat-send-row .send-btn {
+    .composer .btn {
       width: auto;
-      padding: 12px 15px;
+      padding: 11px 15px;
     }
 
-    .status {
+    .status-line {
       margin-top: 10px;
+      text-align: center;
       font-size: 12px;
       color: #93c5fd;
-      text-align: center;
       min-height: 18px;
     }
 
-    .hidden { display: none; }
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="brand">
-      <div class="brand-left">
-        <div class="logo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <div class="shell">
+    <div class="topbar">
+      <div class="user-head">
+        <div class="badge-icon">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
         </div>
         <div>
-          <h1 id="headerTitle">حسابي</h1>
-          <span>مكالمات ورسائل فورية</span>
+          <h1 class="user-title" id="userNameTitle">حسابي</h1>
+          <div class="user-sub">مكالمات ورسائل فورية</div>
         </div>
       </div>
-      <div class="pill">HD VOICE</div>
-    </div>
 
-    <div id="authSection">
-      <div id="signupNameWrap" class="hidden">
-        <input class="field" type="text" id="usernameInput" placeholder="اسم المستخدم" />
-      </div>
-      <input class="field" type="email" id="emailInput" placeholder="البريد الإلكتروني" />
-      <input class="field" type="password" id="passwordInput" placeholder="كلمة المرور" />
-      <div class="grid-2">
-        <button class="btn" id="signupBtn">حساب جديد</button>
-        <button class="btn ghost" id="loginBtn">تسجيل الدخول</button>
+      <div class="code-box" id="myCodeWidget">
+        <span class="code-num" id="myCodeText">---</span>
+        <button type="button" class="mini-btn primary" id="copyCodeBtn">نسخ</button>
       </div>
     </div>
 
-    <div id="mainSection" class="hidden">
-      <div class="my-code-banner">
-        <div class="my-code-meta">
-          <span class="my-code-label">كود اتصالك (3 أرقام)</span>
-          <span class="code-value" id="myCallCode">---</span>
-        </div>
-        <button class="btn ghost" id="copyCodeBtn" style="width:auto; padding:8px 12px; font-size:12px;">نسخ الكود</button>
+    <!-- تسجيل الدخول / إنشاء حساب -->
+    <div id="authBox">
+      <div id="nameFieldWrap" class="hidden">
+        <input type="text" class="input spaced" id="nameInput" placeholder="اسم المستخدم" />
       </div>
+      <input type="email" class="input spaced" id="emailInput" placeholder="البريد الإلكتروني" />
+      <input type="password" class="input spaced" id="passInput" placeholder="كلمة المرور" />
+      <div class="grid-2" style="margin-bottom:0;">
+        <button type="button" class="btn" id="createAccBtn">حساب جديد</button>
+        <button type="button" class="btn secondary" id="signInBtn">تسجيل الدخول</button>
+      </div>
+    </div>
 
-      <!-- قائمة جهات الاتصال -->
-      <div class="panel-card">
-        <div class="panel-top">
-          <span class="panel-title">جهات الاتصال</span>
-          <button type="button" class="plus-btn" id="openAddContactBtn" title="إضافة جهة اتصال">+</button>
+    <!-- التطبيق الرئيسي -->
+    <div id="mainBox" class="hidden">
+      <!-- جهات الاتصال -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">جهات الاتصال</span>
+          <button type="button" class="add-circle" id="toggleAddContactBtn" title="إضافة جهة اتصال">+</button>
         </div>
 
-        <div id="addContactBox" class="inline-bar hidden">
-          <input class="field" type="text" maxlength="3" inputmode="numeric" id="newContactCodeInput" placeholder="أدخل كود من 3 أرقام" />
-          <button type="button" class="btn" id="confirmAddContactBtn" style="width:auto; padding:9px 12px; font-size:12px;">إضافة</button>
-          <button type="button" class="btn ghost" id="cancelAddContactBtn" style="width:auto; padding:9px 10px; font-size:12px;">إلغاء</button>
+        <div id="addContactForm" class="row-form hidden">
+          <input type="text" class="input" maxlength="3" inputmode="numeric" id="addContactCodeInput" placeholder="كود من 3 أرقام" />
+          <button type="button" class="mini-btn primary" id="saveContactBtn">إضافة</button>
+          <button type="button" class="mini-btn" id="cancelAddContactBtn">إلغاء</button>
         </div>
 
-        <div id="contactLongPressBar" class="context-menu hidden">
-          <span id="contactLongPressLabel" style="font-weight:700; color:#93c5fd;">خيارات جهة الاتصال</span>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn ghost" id="renameContactBtn" style="width:auto; padding:5px 9px; font-size:11.5px;">إعادة تسمية</button>
-            <button type="button" class="btn danger" id="deleteContactBtn" style="width:auto; padding:5px 9px; font-size:11.5px;">حذف</button>
-            <button type="button" class="btn ghost" id="closeContactMenuBtn" style="width:auto; padding:5px 7px; font-size:11.5px;">×</button>
+        <div id="contactMenu" class="menu-strip hidden">
+          <span id="contactMenuLabel" style="font-weight:700; color:#93c5fd;"></span>
+          <div class="menu-actions">
+            <button type="button" class="mini-btn primary" id="startRenameBtn">إعادة تسمية</button>
+            <button type="button" class="mini-btn danger" id="removeContactBtn">حذف</button>
+            <button type="button" class="mini-btn" id="closeContactMenuBtn">×</button>
           </div>
         </div>
 
-        <div id="renameContactBox" class="inline-bar hidden">
-          <input class="field" type="text" id="renameContactInput" placeholder="الاسم الجديد" />
-          <button type="button" class="btn" id="confirmRenameContactBtn" style="width:auto; padding:9px 12px; font-size:12px;">حفظ</button>
-          <button type="button" class="btn ghost" id="cancelRenameContactBtn" style="width:auto; padding:9px 10px; font-size:12px;">إلغاء</button>
+        <div id="renameContactForm" class="row-form hidden">
+          <input type="text" class="input" id="renameInput" placeholder="الاسم الجديد" />
+          <button type="button" class="mini-btn primary" id="saveRenameBtn">حفظ</button>
+          <button type="button" class="mini-btn" id="cancelRenameBtn">إلغاء</button>
         </div>
 
-        <div class="contact-scroll" id="contactsList">
-          <div class="empty-msg">لا توجد جهات اتصال بعد. اضغط + لإضافة كود</div>
+        <div class="list-box" id="contactsContainer">
+          <div class="placeholder-text">لا توجد جهات اتصال. اضغط + لإضافة كود صحيح</div>
         </div>
       </div>
 
-      <input class="field" type="text" maxlength="3" inputmode="numeric" id="targetCodeInput" placeholder="أدخل كود الطرف الآخر (3 أرقام)" />
+      <!-- كود الطرف الآخر -->
+      <input type="text" class="input spaced" maxlength="3" inputmode="numeric" id="peerCodeInput" placeholder="كود الطرف الآخر (3 أرقام)" />
 
-      <div class="tabs">
-        <button class="tab-btn active" id="callTabBtn">مكالمة</button>
-        <button class="tab-btn" id="chatTabBtn">الدردشة</button>
+      <!-- التبديل بين مكالمة ودردشة -->
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="tabCallBtn">مكالمة</button>
+        <button type="button" class="mode-btn" id="tabChatBtn">دردشة</button>
       </div>
 
-      <div id="callTabPanel">
-        <div class="call-stage">
-          <div class="center-label" id="callPeerLabel">جاهز للاتصال</div>
-          <div class="timer" id="callTimer">00:00</div>
+      <!-- قسم المكالمة -->
+      <div id="callPanel">
+        <div class="call-box">
+          <div class="call-peer" id="callStatusPeer">جاهز للاتصال</div>
+          <div class="call-clock" id="callClock">00:00</div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:8px;">
-          <button class="btn" id="callBtn">اتصال</button>
-          <button class="btn warn" id="answerBtn" disabled>رد</button>
+        <div class="grid-2">
+          <button type="button" class="btn" id="startCallBtn">اتصال</button>
+          <button type="button" class="btn amber" id="acceptCallBtn" disabled>رد</button>
         </div>
 
-        <div style="margin-bottom:8px;">
-          <button class="btn ghost" id="muteBtn" disabled>كتم الصوت</button>
-        </div>
-
-        <button class="btn danger" id="hangupBtn" disabled style="margin-bottom:8px;">إنهاء المكالمة</button>
+        <button type="button" class="btn secondary" id="toggleMuteBtn" disabled style="margin-bottom:8px;">كتم الصوت</button>
+        <button type="button" class="btn danger" id="endCallBtn" disabled style="margin-bottom:10px;">إنهاء المكالمة</button>
       </div>
 
-      <div id="chatTabPanel" class="hidden">
-        <div class="chat-header-bar">
-          <span id="chatPeerTitle" style="font-weight:700; color:#93c5fd;">اختر كوداً لفتح المحادثة</span>
-          <div class="chat-actions-inline">
-            <button class="btn ghost" id="openChatBtn" style="width:auto; padding:6px 10px; font-size:12px;">فتح</button>
-            <button class="btn danger" id="deleteChatBtn" style="width:auto; padding:6px 10px; font-size:12px;">حذف المحادثة</button>
+      <!-- قسم الدردشة الموسع -->
+      <div id="chatPanel" class="hidden">
+        <div class="chat-top">
+          <span id="chatHeaderPeer" style="font-weight:700; color:#93c5fd;">اختر كوداً لفتح الدردشة</span>
+          <div class="menu-actions">
+            <button type="button" class="mini-btn primary" id="openChatNowBtn">فتح</button>
+            <button type="button" class="mini-btn danger" id="clearChatBtn">حذف المحادثة</button>
           </div>
         </div>
 
-        <div id="selectedMsgBar" class="msg-menu hidden">
+        <div id="msgDeleteBar" class="menu-strip hidden">
           <span style="color:#fca5a5; font-weight:600;">تم تحديد رسالة</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn danger" id="confirmDeleteMsgBtn" style="width:auto; padding:5px 10px; font-size:11.5px;">حذف الرسالة</button>
-            <button class="btn ghost" id="cancelSelectMsgBtn" style="width:auto; padding:5px 8px; font-size:11.5px;">إلغاء</button>
+          <div class="menu-actions">
+            <button type="button" class="mini-btn danger" id="deleteSelectedMsgBtn">حذف الرسالة</button>
+            <button type="button" class="mini-btn" id="cancelMsgSelectBtn">إلغاء</button>
           </div>
         </div>
 
-        <div class="chat-box" id="chatMessagesBox">
-          <div class="empty-msg" style="margin:auto;">أدخل كود من 3 أرقام لبدء المراسلة</div>
+        <div class="messages-area" id="messagesList">
+          <div class="placeholder-text" style="margin:auto;">أدخل كوداً من 3 أرقام لبدء المراسلة</div>
         </div>
 
-        <div class="chat-send-row">
-          <input class="field" type="text" id="chatMessageInput" placeholder="اكتب رسالة..." />
-          <button type="button" class="btn send-btn" id="sendMsgBtn">إرسال</button>
+        <div class="composer">
+          <input type="text" class="input" id="msgTextInput" placeholder="اكتب رسالة..." />
+          <button type="button" class="btn" id="sendTextBtn">إرسال</button>
         </div>
       </div>
 
-      <!-- السجل (آخر 5 متصلين) أسفل الصفحة قبل تسجيل الخروج -->
-      <div class="panel-card">
-        <div class="panel-top">
-          <span class="panel-title">السجل (آخر 5 متصلين)</span>
-          <span class="panel-badge" id="historyCount">0 / 5</span>
+      <!-- السجل (آخر 5 متصلين واردة) يُخفى عند فتح الدردشة -->
+      <div id="incomingHistorySection" class="section" style="margin-top:4px;">
+        <div class="section-head">
+          <span class="section-title">السجل (آخر 5 متصلين)</span>
+          <span class="section-note" id="historyCounter">0 / 5</span>
         </div>
 
-        <div id="historyLongPressBar" class="context-menu hidden">
-          <span id="historyLongPressLabel" style="font-weight:700; color:#93c5fd;">خيارات السجل</span>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn" id="historyAddContactBtn" style="width:auto; padding:5px 9px; font-size:11.5px;">إضافة لجهات الاتصال</button>
-            <button type="button" class="btn danger" id="historyDeleteBtn" style="width:auto; padding:5px 9px; font-size:11.5px;">حذف</button>
-            <button type="button" class="btn ghost" id="closeHistoryMenuBtn" style="width:auto; padding:5px 7px; font-size:11.5px;">×</button>
+        <div id="historyMenu" class="menu-strip hidden">
+          <span id="historyMenuLabel" style="font-weight:700; color:#93c5fd;"></span>
+          <div class="menu-actions">
+            <button type="button" class="mini-btn primary" id="addFromHistoryBtn">إضافة لجهات الاتصال</button>
+            <button type="button" class="mini-btn danger" id="deleteFromHistoryBtn">حذف</button>
+            <button type="button" class="mini-btn" id="closeHistoryMenuBtn">×</button>
           </div>
         </div>
 
-        <div class="contact-scroll" id="callHistoryList">
-          <div class="empty-msg">لا يوجد متصلون في السجل بعد</div>
+        <div class="list-box" id="historyContainer">
+          <div class="placeholder-text">لا توجد مكالمات واردة في السجل بعد</div>
         </div>
       </div>
 
-      <button class="btn ghost" id="logoutBtn" style="padding:10px; font-size:12.5px; margin-top:6px;">تسجيل الخروج</button>
+      <button type="button" class="btn secondary" id="signOutBtn">تسجيل الخروج</button>
     </div>
 
-    <div class="status" id="statusText">جاري تحميل التطبيق...</div>
+    <div class="status-line" id="statusLine">جاري التحميل...</div>
     <audio id="remoteAudio" autoplay playsinline></audio>
   </div>
 
   <script>
     (function () {
-      const statusEl = document.getElementById("statusText");
-      const showError = (msg) => {
-        if (statusEl) statusEl.textContent = msg;
-      };
+      const statusEl = document.getElementById("statusLine");
+      const showMsg = (m) => { if (statusEl) statusEl.textContent = m; };
+
       window.addEventListener("error", (e) => {
-        showError("خطأ في الصفحة: " + (e.message || "تعذر تشغيل السكربت"));
+        showMsg("تنبيه: " + (e.message || "حدث خطأ غير متوقع"));
       });
       window.addEventListener("unhandledrejection", (e) => {
-        const reason = e && e.reason ? (e.reason.message || String(e.reason)) : "خطأ غير متوقع";
-        showError("خطأ في الاتصال: " + reason);
+        const r = e && e.reason ? (e.reason.message || String(e.reason)) : "تعذر الاتصال";
+        showMsg("تنبيه: " + r);
       });
 
-      const signupBtn = document.getElementById("signupBtn");
-      const loginBtn = document.getElementById("loginBtn");
-      const signupNameWrap = document.getElementById("signupNameWrap");
-      const usernameInput = document.getElementById("usernameInput");
-
-      signupBtn.addEventListener("click", () => {
-        if (typeof window.__callmeSignup === "function") {
-          window.__callmeSignup();
+      document.getElementById("createAccBtn").addEventListener("click", () => {
+        if (typeof window.__appSignup === "function") return window.__appSignup();
+        const wrap = document.getElementById("nameFieldWrap");
+        const inp = document.getElementById("nameInput");
+        if (wrap.classList.contains("hidden")) {
+          wrap.classList.remove("hidden");
+          inp.focus();
+          showMsg("أدخل اسم المستخدم ثم اضغط حساب جديد مرة أخرى.");
+        } else if (!inp.value.trim()) {
+          showMsg("يرجى إدخال اسم المستخدم.");
         } else {
-          const uname = usernameInput.value.trim();
-          if (signupNameWrap.classList.contains("hidden")) {
-            signupNameWrap.classList.remove("hidden");
-            usernameInput.focus();
-            showError("أدخل اسم المستخدم ثم اضغط حساب جديد مرة أخرى.");
-            return;
-          }
-          if (!uname) {
-            showError("يرجى إدخال اسم المستخدم.");
-            return;
-          }
-          showError("جاري تحميل خدمات Firebase... تأكد من توفر الإنترنت وأعد المحاولة.");
+          showMsg("جاري تحميل الاتصال بـ Firebase...");
         }
       });
 
-      loginBtn.addEventListener("click", () => {
-        if (typeof window.__callmeLogin === "function") {
-          window.__callmeLogin();
-        } else {
-          showError("جاري تحميل خدمات Firebase... تأكد من توفر الإنترنت وأعد المحاولة.");
-        }
+      document.getElementById("signInBtn").addEventListener("click", () => {
+        if (typeof window.__appLogin === "function") return window.__appLogin();
+        showMsg("جاري تحميل الاتصال بـ Firebase...");
       });
     })();
   </script>
@@ -703,7 +670,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const PUSH_WEBHOOK_URL = "https://callme-bush.onrender.com/notify";
-    const MAX_HISTORY_ITEMS = 5;
+    const HISTORY_LIMIT = 5;
 
     const firebaseConfig = {
       apiKey: "AIzaSyCX5RCtXyTpJydKM_S-5PHS0MtpYYNZXVI",
@@ -715,13 +682,10 @@
       measurementId: "G-1T4KY8W71F"
     };
 
-    const TURN_SERVERS = [];
-
     const rtcConfig = {
       iceServers: [
         { urls: "stun:stun.l.google.com:19302" },
-        { urls: "stun:stun1.l.google.com:19302" },
-        ...TURN_SERVERS
+        { urls: "stun:stun1.l.google.com:19302" }
       ],
       iceCandidatePoolSize: 10
     };
@@ -731,853 +695,642 @@
     const db = getFirestore(app);
 
     let currentUser = null;
-    let myUsername = null;
-    let myCallCode = null;
-    let pendingSignupUsername = null;
-    let pendingFcmToken = window.__PENDING_FCM_TOKEN__ || null;
+    let myName = "";
+    let myCode = "";
+    let signupNameTemp = null;
+    let pendingToken = window.__PENDING_FCM_TOKEN__ || null;
+
     let pc = null;
-    let localStream = null;
+    let micStream = null;
     let activeCallId = null;
-    let unsubCallDoc = null;
-    let unsubCallerCandidates = null;
-    let unsubCalleeCandidates = null;
-    let unsubIncomingCalls = null;
-    let unsubChatMessages = null;
+    let incomingSnapDoc = null;
+    let unsubCall = null;
+    let unsubCallerIce = null;
+    let unsubCalleeIce = null;
+    let unsubIncoming = null;
+
     let activeChatId = null;
     let activeChatPeer = null;
-    let selectedMessageId = null;
-    let selectedContactCode = null;
-    let selectedHistoryCode = null;
-    let incomingCallDoc = null;
+    let unsubMessages = null;
+    let selectedMsgId = null;
+
+    let pickedContactCode = null;
+    let pickedHistoryCode = null;
     let isMuted = false;
-    let timerInterval = null;
-    let callSeconds = 0;
+    let clockTimer = null;
+    let callSecs = 0;
 
-    const headerTitle = document.getElementById("headerTitle");
-    const authSection = document.getElementById("authSection");
-    const mainSection = document.getElementById("mainSection");
-    const signupNameWrap = document.getElementById("signupNameWrap");
-    const usernameInput = document.getElementById("usernameInput");
-    const emailInput = document.getElementById("emailInput");
-    const passwordInput = document.getElementById("passwordInput");
-    const signupBtn = document.getElementById("signupBtn");
-    const loginBtn = document.getElementById("loginBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const myCallCodeEl = document.getElementById("myCallCode");
-    const copyCodeBtn = document.getElementById("copyCodeBtn");
+    const el = (id) => document.getElementById(id);
+    const setStatus = (t) => { el("statusLine").textContent = t; };
 
-    const openAddContactBtn = document.getElementById("openAddContactBtn");
-    const addContactBox = document.getElementById("addContactBox");
-    const newContactCodeInput = document.getElementById("newContactCodeInput");
-    const confirmAddContactBtn = document.getElementById("confirmAddContactBtn");
-    const cancelAddContactBtn = document.getElementById("cancelAddContactBtn");
-    const contactLongPressBar = document.getElementById("contactLongPressBar");
-    const contactLongPressLabel = document.getElementById("contactLongPressLabel");
-    const renameContactBtn = document.getElementById("renameContactBtn");
-    const deleteContactBtn = document.getElementById("deleteContactBtn");
-    const closeContactMenuBtn = document.getElementById("closeContactMenuBtn");
-    const renameContactBox = document.getElementById("renameContactBox");
-    const renameContactInput = document.getElementById("renameContactInput");
-    const confirmRenameContactBtn = document.getElementById("confirmRenameContactBtn");
-    const cancelRenameContactBtn = document.getElementById("cancelRenameContactBtn");
-    const contactsList = document.getElementById("contactsList");
-
-    const historyLongPressBar = document.getElementById("historyLongPressBar");
-    const historyLongPressLabel = document.getElementById("historyLongPressLabel");
-    const historyAddContactBtn = document.getElementById("historyAddContactBtn");
-    const historyDeleteBtn = document.getElementById("historyDeleteBtn");
-    const closeHistoryMenuBtn = document.getElementById("closeHistoryMenuBtn");
-    const callHistoryList = document.getElementById("callHistoryList");
-    const historyCount = document.getElementById("historyCount");
-    const targetCodeInput = document.getElementById("targetCodeInput");
-
-    const callTabBtn = document.getElementById("callTabBtn");
-    const chatTabBtn = document.getElementById("chatTabBtn");
-    const callTabPanel = document.getElementById("callTabPanel");
-    const chatTabPanel = document.getElementById("chatTabPanel");
-
-    const callBtn = document.getElementById("callBtn");
-    const answerBtn = document.getElementById("answerBtn");
-    const muteBtn = document.getElementById("muteBtn");
-    const hangupBtn = document.getElementById("hangupBtn");
-    const statusText = document.getElementById("statusText");
-    const remoteAudio = document.getElementById("remoteAudio");
-    const callTimer = document.getElementById("callTimer");
-    const callPeerLabel = document.getElementById("callPeerLabel");
-
-    const chatPeerTitle = document.getElementById("chatPeerTitle");
-    const openChatBtn = document.getElementById("openChatBtn");
-    const deleteChatBtn = document.getElementById("deleteChatBtn");
-    const selectedMsgBar = document.getElementById("selectedMsgBar");
-    const confirmDeleteMsgBtn = document.getElementById("confirmDeleteMsgBtn");
-    const cancelSelectMsgBtn = document.getElementById("cancelSelectMsgBtn");
-    const chatMessagesBox = document.getElementById("chatMessagesBox");
-    const chatMessageInput = document.getElementById("chatMessageInput");
-    const sendMsgBtn = document.getElementById("sendMsgBtn");
-
-    const setStatus = (msg) => { statusText.textContent = msg; };
-
-    function deriveDisplayName(user) {
-      if (myUsername && myUsername.trim()) return myUsername.trim();
-      if (user && user.email) {
-        const part = user.email.split("@")[0];
-        if (part) return part;
-      }
-      return "مستخدم";
-    }
-
-    function getInitials(name) {
-      const clean = (name || "").trim();
-      if (!clean) return "•";
-      return clean.slice(0, 2);
-    }
-
-    function attachLongPress(element, onLongPress, onShortTap) {
-      let pressTimer = null;
-      let triggeredLongPress = false;
-      let startX = 0;
-      let startY = 0;
-
-      const clearTimer = () => {
-        if (pressTimer) {
-          clearTimeout(pressTimer);
-          pressTimer = null;
-        }
-      };
-
-      const startPress = (x, y, e) => {
-        triggeredLongPress = false;
-        startX = x;
-        startY = y;
-        clearTimer();
-        pressTimer = setTimeout(() => {
-          triggeredLongPress = true;
-          if (e && typeof e.preventDefault === "function") e.preventDefault();
-          onLongPress();
-        }, 480);
-      };
-
-      const movePress = (x, y) => {
-        if (Math.abs(x - startX) > 12 || Math.abs(y - startY) > 12) {
-          clearTimer();
-        }
-      };
-
-      const endPress = (e) => {
-        const wasLong = triggeredLongPress;
-        clearTimer();
-        if (!wasLong && typeof onShortTap === "function") {
-          onShortTap(e);
-        }
-      };
-
-      element.addEventListener("touchstart", (e) => {
-        if (e.touches && e.touches[0]) {
-          startPress(e.touches[0].clientX, e.touches[0].clientY, e);
-        }
-      }, { passive: true });
-
-      element.addEventListener("touchmove", (e) => {
-        if (e.touches && e.touches[0]) {
-          movePress(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-
-      element.addEventListener("touchend", (e) => {
-        if (triggeredLongPress && e.cancelable) e.preventDefault();
-        endPress(e);
-      });
-
-      element.addEventListener("mousedown", (e) => {
-        if (e.button !== 0) return;
-        startPress(e.clientX, e.clientY, e);
-      });
-
-      element.addEventListener("mousemove", (e) => {
-        movePress(e.clientX, e.clientY);
-      });
-
-      element.addEventListener("mouseup", endPress);
-      element.addEventListener("mouseleave", clearTimer);
-
-      element.addEventListener("contextmenu", (e) => {
-        e.preventDefault();
-        triggeredLongPress = true;
-        clearTimer();
-        onLongPress();
-      });
-    }
-
-    function getContactsStorageKey() {
-      return currentUser ? `callme_contacts_${currentUser.uid}` : null;
-    }
-
-    function loadContactsList() {
-      const key = getContactsStorageKey();
-      if (!key) return [];
-      try {
-        const raw = localStorage.getItem(key);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveContactsList(list) {
-      const key = getContactsStorageKey();
-      if (!key) return;
-      try {
-        localStorage.setItem(key, JSON.stringify(list));
-      } catch (e) {}
-    }
-
-    function hideContactMenus() {
-      selectedContactCode = null;
-      contactLongPressBar.classList.add("hidden");
-      renameContactBox.classList.add("hidden");
-      renameContactInput.value = "";
-      contactsList.querySelectorAll(".contact-tile.active-tile").forEach(el => el.classList.remove("active-tile"));
-    }
-
-    function renderContacts() {
-      const list = loadContactsList();
-      contactsList.innerHTML = "";
-
-      if (!list.length) {
-        contactsList.innerHTML = '<div class="empty-msg">لا توجد جهات اتصال بعد. اضغط + لإضافة كود</div>';
-        return;
-      }
-
-      list.forEach((contact) => {
-        const row = document.createElement("div");
-        row.className = `contact-tile${contact.code === selectedContactCode ? " active-tile" : ""}`;
-        const displayName = (contact.username || "").trim() || `مستخدم ${contact.code}`;
-        row.innerHTML = `
-          <div class="tile-left">
-            <div class="avatar">${escapeHtml(getInitials(displayName))}</div>
-            <span class="tile-name">${escapeHtml(displayName)}</span>
-          </div>
-          <span class="tile-code">${escapeHtml(contact.code)}</span>
-        `;
-
-        attachLongPress(
-          row,
-          () => {
-            hideHistoryMenus();
-            selectedContactCode = contact.code;
-            renameContactBox.classList.add("hidden");
-            contactLongPressLabel.textContent = `${displayName} (${contact.code})`;
-            contactLongPressBar.classList.remove("hidden");
-            renderContacts();
-          },
-          () => {
-            hideContactMenus();
-            hideHistoryMenus();
-            activatePeerByCode(contact.code, contact.username, contact.uid, false);
-          }
-        );
-
-        contactsList.appendChild(row);
-      });
-    }
-
-    function addOrUpdateContact(contact) {
-      if (!currentUser || !contact || !/^\d{3}$/.test(String(contact.code || ""))) return false;
-      if (!contact.uid || contact.uid === currentUser.uid) return false;
-
-      const cleanCode = String(contact.code).trim();
-      const resolvedName = (contact.username || "").trim();
-      if (!resolvedName) return false;
-
-      const list = loadContactsList();
-      const existingIndex = list.findIndex((x) => x.code === cleanCode || x.uid === contact.uid);
-
-      if (existingIndex >= 0) {
-        list[existingIndex] = {
-          uid: contact.uid,
-          username: resolvedName,
-          code: cleanCode
-        };
-      } else {
-        list.unshift({
-          uid: contact.uid,
-          username: resolvedName,
-          code: cleanCode
-        });
-      }
-
-      saveContactsList(list);
-      renderContacts();
-      return true;
-    }
-
-    openAddContactBtn.onclick = () => {
-      hideContactMenus();
-      hideHistoryMenus();
-      addContactBox.classList.toggle("hidden");
-      if (!addContactBox.classList.contains("hidden")) {
-        newContactCodeInput.value = "";
-        newContactCodeInput.focus();
-      }
-    };
-
-    cancelAddContactBtn.onclick = () => {
-      addContactBox.classList.add("hidden");
-      newContactCodeInput.value = "";
-    };
-
-    async function handleAddContactByCode() {
-      if (!currentUser) return;
-      const cleanCode = newContactCodeInput.value.trim();
-      if (!/^\d{3}$/.test(cleanCode)) {
-        return setStatus("أدخل كوداً صحيحاً مكوّناً من 3 أرقام.");
-      }
-
-      setStatus("جاري التحقق من الكود...");
-      const resolved = await resolveTargetUser(cleanCode);
-      if (!resolved || !resolved.uid) {
-        return setStatus("هذا الكود غير صحيح ولا يخص أي مستخدم.");
-      }
-      if (resolved.uid === currentUser.uid) {
-        return setStatus("لا يمكنك إضافة كود حسابك الخاص.");
-      }
-
-      const displayName = resolved.username || resolved.emailPrefix || `مستخدم ${cleanCode}`;
-      addOrUpdateContact({ uid: resolved.uid, username: displayName, code: cleanCode });
-      addContactBox.classList.add("hidden");
-      newContactCodeInput.value = "";
-      setStatus(`تمت إضافة ${displayName} (${cleanCode}) إلى جهات الاتصال.`);
-    }
-
-    confirmAddContactBtn.onclick = handleAddContactByCode;
-    newContactCodeInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        handleAddContactByCode();
-      }
-    });
-
-    renameContactBtn.onclick = () => {
-      if (!selectedContactCode) return;
-      const list = loadContactsList();
-      const target = list.find((c) => c.code === selectedContactCode);
-      if (!target) return;
-      renameContactInput.value = target.username || "";
-      renameContactBox.classList.remove("hidden");
-      renameContactInput.focus();
-    };
-
-    cancelRenameContactBtn.onclick = () => {
-      renameContactBox.classList.add("hidden");
-      renameContactInput.value = "";
-    };
-
-    confirmRenameContactBtn.onclick = () => {
-      if (!selectedContactCode) return;
-      const newName = renameContactInput.value.trim();
-      if (!newName) return setStatus("أدخل الاسم الجديد أولاً.");
-
-      const list = loadContactsList();
-      const idx = list.findIndex((c) => c.code === selectedContactCode);
-      if (idx >= 0) {
-        list[idx].username = newName;
-        saveContactsList(list);
-        if (targetCodeInput.value.trim() === selectedContactCode) {
-          callPeerLabel.textContent = formatPeerDisplay(newName, selectedContactCode);
-          chatPeerTitle.textContent = formatPeerDisplay(newName, selectedContactCode);
-        }
-        setStatus("تمت إعادة تسمية جهة الاتصال.");
-      }
-      hideContactMenus();
-      renderContacts();
-    };
-
-    deleteContactBtn.onclick = () => {
-      if (!selectedContactCode) return;
-      const codeToDelete = selectedContactCode;
-      const list = loadContactsList().filter((c) => c.code !== codeToDelete);
-      saveContactsList(list);
-      hideContactMenus();
-      renderContacts();
-      setStatus("تم حذف جهة الاتصال.");
-    };
-
-    closeContactMenuBtn.onclick = () => hideContactMenus();
-
-    function getHistoryStorageKey() {
-      return currentUser ? `callme_history_${currentUser.uid}` : null;
-    }
-
-    function loadHistoryList() {
-      const key = getHistoryStorageKey();
-      if (!key) return [];
-      try {
-        const raw = localStorage.getItem(key);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed.slice(0, MAX_HISTORY_ITEMS) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveHistoryList(list) {
-      const key = getHistoryStorageKey();
-      if (!key) return;
-      try {
-        localStorage.setItem(key, JSON.stringify(list.slice(0, MAX_HISTORY_ITEMS)));
-      } catch (e) {}
-    }
-
-    function hideHistoryMenus() {
-      selectedHistoryCode = null;
-      historyLongPressBar.classList.add("hidden");
-      callHistoryList.querySelectorAll(".contact-tile.active-tile").forEach(el => el.classList.remove("active-tile"));
-    }
-
-    function renderCallHistory() {
-      const list = loadHistoryList();
-      historyCount.textContent = `${list.length} / ${MAX_HISTORY_ITEMS}`;
-      callHistoryList.innerHTML = "";
-
-      if (!list.length) {
-        callHistoryList.innerHTML = '<div class="empty-msg">لا يوجد متصلون في السجل بعد</div>';
-        return;
-      }
-
-      list.forEach((entry, index) => {
-        const item = document.createElement("div");
-        const isSelected = entry.code === selectedHistoryCode;
-        item.className = `contact-tile${index === 0 || isSelected ? " active-tile" : ""}`;
-        const displayName = (entry.username || "").trim() || `مستخدم ${entry.code}`;
-        item.innerHTML = `
-          <div class="tile-left">
-            <div class="avatar">${escapeHtml(getInitials(displayName))}</div>
-            <span class="tile-name">${escapeHtml(displayName)}</span>
-          </div>
-          <span class="tile-code">${escapeHtml(entry.code)}</span>
-        `;
-
-        attachLongPress(
-          item,
-          () => {
-            hideContactMenus();
-            selectedHistoryCode = entry.code;
-            historyLongPressLabel.textContent = `${displayName} (${entry.code})`;
-            historyLongPressBar.classList.remove("hidden");
-            renderCallHistory();
-          },
-          () => {
-            hideHistoryMenus();
-            hideContactMenus();
-            activatePeerByCode(entry.code, entry.username, entry.uid, true);
-          }
-        );
-
-        callHistoryList.appendChild(item);
-      });
-    }
-
-    historyAddContactBtn.onclick = async () => {
-      if (!selectedHistoryCode) return;
-      const list = loadHistoryList();
-      const entry = list.find((x) => x.code === selectedHistoryCode);
-      if (!entry) return;
-
-      const resolved = await resolveTargetUser(entry.code);
-      if (!resolved || !resolved.uid) {
-        hideHistoryMenus();
-        return setStatus("هذا الكود غير مسجل لأي مستخدم حالياً.");
-      }
-
-      addOrUpdateContact({
-        uid: resolved.uid,
-        username: entry.username || resolved.username || resolved.emailPrefix || `مستخدم ${entry.code}`,
-        code: entry.code
-      });
-      hideHistoryMenus();
-      setStatus(`تمت إضافة ${entry.username || entry.code} إلى جهات الاتصال.`);
-    };
-
-    historyDeleteBtn.onclick = () => {
-      if (!selectedHistoryCode) return;
-      const codeToRemove = selectedHistoryCode;
-      const next = loadHistoryList().filter((x) => x.code !== codeToRemove);
-      saveHistoryList(next);
-      hideHistoryMenus();
-      renderCallHistory();
-      setStatus("تم حذف المستخدم من السجل.");
-    };
-
-    closeHistoryMenuBtn.onclick = () => hideHistoryMenus();
-
-    function recordContactInHistory(contact) {
-      if (!currentUser || !contact || !/^\d{3}$/.test(String(contact.code || ""))) return;
-      if (contact.uid && contact.uid === currentUser.uid) return;
-
-      const cleanCode = String(contact.code).trim();
-      const currentList = loadHistoryList();
-      const existing = currentList.find((x) => x.code === cleanCode || (contact.uid && x.uid === contact.uid));
-
-      const updatedEntry = {
-        uid: (contact.uid || (existing && existing.uid) || "").trim(),
-        username: (contact.username || (existing && existing.username) || "").trim(),
-        code: cleanCode
-      };
-
-      const filtered = currentList.filter((x) => x.code !== cleanCode && (!updatedEntry.uid || x.uid !== updatedEntry.uid));
-      const nextList = [updatedEntry, ...filtered].slice(0, MAX_HISTORY_ITEMS);
-      saveHistoryList(nextList);
-      renderCallHistory();
-    }
-
-    async function activatePeerByCode(code, fallbackUsername, fallbackUid, moveInHistory) {
-      if (!currentUser) return;
-      const cleanCode = String(code || "").trim();
-      if (!/^\d{3}$/.test(cleanCode)) return;
-
-      const savedContact = loadContactsList().find((c) => c.code === cleanCode);
-      let resolved = {
-        uid: fallbackUid || (savedContact && savedContact.uid) || "",
-        username: (savedContact && savedContact.username) || fallbackUsername || "",
-        code: cleanCode
-      };
-
-      const latest = await resolveTargetUser(cleanCode);
-      if (latest) {
-        resolved = {
-          uid: latest.uid,
-          username: (savedContact && savedContact.username) || latest.username || latest.emailPrefix || resolved.username,
-          code: cleanCode
-        };
-      }
-
-      if (moveInHistory) {
-        recordContactInHistory(resolved);
-      }
-
-      targetCodeInput.value = resolved.code;
-      callPeerLabel.textContent = formatPeerDisplay(resolved.username, resolved.code);
-      chatPeerTitle.textContent = formatPeerDisplay(resolved.username, resolved.code);
-
-      if (resolved.uid && resolved.uid !== currentUser.uid) {
-        const newChatId = buildChatId(currentUser.uid, resolved.uid);
-        activeChatPeer = resolved;
-        if (activeChatId !== newChatId || !unsubChatMessages) {
-          if (unsubChatMessages) { unsubChatMessages(); unsubChatMessages = null; }
-          activeChatId = newChatId;
-          clearSelectedMessage();
-          subscribeToChatMessages(activeChatId, resolved);
-        }
-      }
-
-      setStatus(`تم تحديد ${formatPeerDisplay(resolved.username, resolved.code)} للاتصال والدردشة.`);
-    }
-
-    function clearSelectedMessage() {
-      selectedMessageId = null;
-      selectedMsgBar.classList.add("hidden");
-      chatMessagesBox.querySelectorAll(".msg.selected").forEach(el => el.classList.remove("selected"));
-    }
-
-    function selectMessageForDelete(msgId, element) {
-      clearSelectedMessage();
-      selectedMessageId = msgId;
-      if (element) element.classList.add("selected");
-      selectedMsgBar.classList.remove("hidden");
-    }
-
-    function attachLongPressToMessage(element, msgId) {
-      attachLongPress(
-        element,
-        () => selectMessageForDelete(msgId, element),
-        null
-      );
-    }
-
-    confirmDeleteMsgBtn.onclick = async () => {
-      if (!activeChatId || !selectedMessageId) return;
-      const targetMsgId = selectedMessageId;
-      clearSelectedMessage();
-      try {
-        await deleteDoc(doc(db, "chats", activeChatId, "messages", targetMsgId));
-        setStatus("تم حذف الرسالة من الطرفين.");
-      } catch (e) {
-        setStatus("تعذر حذف الرسالة: " + e.message);
-      }
-    };
-
-    cancelSelectMsgBtn.onclick = () => clearSelectedMessage();
-
-    deleteChatBtn.onclick = async () => {
-      if (!currentUser) return;
-      if (!activeChatId && /^\d{3}$/.test(targetCodeInput.value.trim())) {
-        await openChatWithCode(targetCodeInput.value.trim());
-      }
-      if (!activeChatId) {
-        return setStatus("افتح محادثة أولاً لحذفها.");
-      }
-
-      try {
-        setStatus("جاري حذف المحادثة من الطرفين...");
-        const msgsSnap = await getDocs(collection(db, "chats", activeChatId, "messages"));
-        const deletions = [];
-        msgsSnap.forEach((d) => deletions.push(deleteDoc(d.ref)));
-        await Promise.all(deletions);
-        clearSelectedMessage();
-        setStatus("تم حذف المحادثة بالكامل من الطرفين.");
-      } catch (e) {
-        setStatus("تعذر حذف المحادثة: " + e.message);
-      }
-    };
-
-    function formatPeerDisplay(username, code) {
-      const cleanName = (username || "").trim();
-      const cleanCode = (code || "").trim();
-      if (cleanName && cleanCode) return `${cleanName} (${cleanCode})`;
-      if (cleanName) return cleanName;
-      if (cleanCode) return cleanCode;
-      return "مكالمة واردة";
-    }
-
-    function buildChatId(uidA, uidB) {
-      return [uidA, uidB].sort().join("_");
-    }
-
-    function formatTimeShort(ts) {
-      if (!ts) return "";
-      const d = new Date(ts);
-      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function setActiveTab(tabName) {
-      const isCall = tabName === "call";
-      callTabBtn.classList.toggle("active", isCall);
-      chatTabBtn.classList.toggle("active", !isCall);
-      callTabPanel.classList.toggle("hidden", !isCall);
-      chatTabPanel.classList.toggle("hidden", isCall);
-      if (!isCall && currentUser && /^\d{3}$/.test(targetCodeInput.value.trim())) {
-        openChatWithCode(targetCodeInput.value.trim());
-      }
-    }
-
-    callTabBtn.onclick = () => setActiveTab("call");
-    chatTabBtn.onclick = () => setActiveTab("chat");
-
-    function startTimer() {
-      stopTimer();
-      callSeconds = 0;
-      callTimer.textContent = "00:00";
-      timerInterval = setInterval(() => {
-        callSeconds++;
-        const m = String(Math.floor(callSeconds / 60)).padStart(2, "0");
-        const s = String(callSeconds % 60).padStart(2, "0");
-        callTimer.textContent = `${m}:${s}`;
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      callTimer.textContent = "00:00";
-    }
-
-    function generate3DigitCode() {
-      return String(Math.floor(100 + Math.random() * 900));
-    }
-
-    async function ensureCallCodeForUser(userId) {
-      const userRef = doc(db, "users", userId);
-      const snap = await getDoc(userRef);
-      const existingCode = snap.exists() ? snap.data().callCode : null;
-
-      if (existingCode && /^\d{3}$/.test(String(existingCode))) {
-        await setDoc(doc(db, "callCodes", String(existingCode)), { uid: userId }, { merge: true });
-        return String(existingCode);
-      }
-
-      let code = generate3DigitCode();
-      for (let i = 0; i < 20; i++) {
-        const candidate = generate3DigitCode();
-        const codeSnap = await getDoc(doc(db, "callCodes", candidate));
-        if (!codeSnap.exists() || codeSnap.data().uid === userId) {
-          code = candidate;
-          break;
-        }
-      }
-
-      await setDoc(doc(db, "callCodes", code), { uid: userId }, { merge: true });
-      await setDoc(userRef, { callCode: code }, { merge: true });
-      return code;
-    }
-
-    async function resolveTargetUser(inputValue) {
-      const clean = String(inputValue || "").trim();
-      if (!/^\d{3}$/.test(clean)) return null;
-      const codeSnap = await getDoc(doc(db, "callCodes", clean));
-      if (!codeSnap.exists() || !codeSnap.data().uid) return null;
-      const uid = String(codeSnap.data().uid).trim();
-      if (!uid) return null;
-      const userSnap = await getDoc(doc(db, "users", uid));
-      if (!userSnap.exists()) return null;
-      const uData = userSnap.data() || {};
-      const username = (uData.username || "").trim();
-      const emailPrefix = uData.email ? String(uData.email).split("@")[0] : "";
-      return { uid, username, emailPrefix, code: clean };
-    }
-
-    function subscribeToChatMessages(chatId, peerInfo) {
-      const msgsQuery = query(
-        collection(db, "chats", chatId, "messages"),
-        orderBy("createdAt", "asc"),
-        limit(100)
-      );
-
-      unsubChatMessages = onSnapshot(msgsQuery, (snap) => {
-        chatMessagesBox.innerHTML = "";
-        if (selectedMessageId && !snap.docs.some(d => d.id === selectedMessageId)) {
-          clearSelectedMessage();
-        }
-        if (snap.empty) {
-          chatMessagesBox.innerHTML = '<div class="empty-msg" style="margin:auto;">لا توجد رسائل بعد. ابدأ الكتابة الآن</div>';
-          return;
-        }
-        snap.forEach((docSnap) => {
-          const m = docSnap.data();
-          const isMine = m.senderId === currentUser.uid;
-          const item = document.createElement("div");
-          item.className = `msg ${isMine ? "mine" : "theirs"}${docSnap.id === selectedMessageId ? " selected" : ""}`;
-
-          item.innerHTML = `
-            <div>${escapeHtml(m.text || "")}</div>
-            <div class="msg-meta">${isMine ? "أنت" : escapeHtml(m.senderName || peerInfo.username || peerInfo.code)} • ${formatTimeShort(m.createdAt)}</div>
-          `;
-
-          attachLongPressToMessage(item, docSnap.id);
-          chatMessagesBox.appendChild(item);
-        });
-        chatMessagesBox.scrollTop = chatMessagesBox.scrollHeight;
-      });
-    }
-
-    async function openChatWithCode(rawCode) {
-      if (!currentUser) return;
-      const clean = (rawCode || "").trim();
-      if (!/^\d{3}$/.test(clean)) {
-        setStatus("أدخل كوداً صحيحاً من 3 أرقام لفتح الدردشة.");
-        return;
-      }
-
-      const targetInfo = await resolveTargetUser(clean);
-      if (!targetInfo) {
-        setStatus("الكود غير موجود.");
-        return;
-      }
-      if (targetInfo.uid === currentUser.uid) {
-        setStatus("لا يمكنك مراسلة نفس الحساب.");
-        return;
-      }
-
-      const displayName = targetInfo.username || targetInfo.emailPrefix || clean;
-      const peerObj = { uid: targetInfo.uid, username: displayName, code: targetInfo.code };
-      const newChatId = buildChatId(currentUser.uid, targetInfo.uid);
-      activeChatPeer = peerObj;
-      chatPeerTitle.textContent = formatPeerDisplay(displayName, targetInfo.code);
-      recordContactInHistory(peerObj);
-
-      if (activeChatId === newChatId && unsubChatMessages) return;
-      if (unsubChatMessages) { unsubChatMessages(); unsubChatMessages = null; }
-      activeChatId = newChatId;
-      clearSelectedMessage();
-
-      subscribeToChatMessages(activeChatId, peerObj);
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
+    function esc(s) {
+      return String(s || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    openChatBtn.onclick = () => openChatWithCode(targetCodeInput.value.trim());
+    function getUserDisplay(user) {
+      if (myName && myName.trim()) return myName.trim();
+      if (user && user.email) return user.email.split("@")[0];
+      return "مستخدم";
+    }
 
-    async function sendTextMessage() {
+    function initials(name) {
+      const c = String(name || "").trim();
+      return c ? c.slice(0, 2) : "•";
+    }
+
+    function formatPeer(name, code) {
+      const n = String(name || "").trim();
+      const c = String(code || "").trim();
+      if (n && c) return `${n} (${c})`;
+      return n || c || "مكالمة واردة";
+    }
+
+    function bindPress(node, onLong, onTap) {
+      let timer = null;
+      let longFired = false;
+      let sx = 0;
+      let sy = 0;
+
+      const cancel = () => {
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+      };
+
+      const start = (x, y, e) => {
+        longFired = false;
+        sx = x;
+        sy = y;
+        cancel();
+        timer = setTimeout(() => {
+          longFired = true;
+          if (e && e.cancelable) e.preventDefault();
+          onLong();
+        }, 480);
+      };
+
+      const move = (x, y) => {
+        if (Math.abs(x - sx) > 12 || Math.abs(y - sy) > 12) cancel();
+      };
+
+      const end = (e) => {
+        const wasLong = longFired;
+        cancel();
+        if (!wasLong && onTap) onTap(e);
+      };
+
+      node.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches[0]) start(e.touches[0].clientX, e.touches[0].clientY, e);
+      }, { passive: true });
+      node.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      node.addEventListener("touchend", (e) => {
+        if (longFired && e.cancelable) e.preventDefault();
+        end(e);
+      });
+      node.addEventListener("mousedown", (e) => {
+        if (e.button === 0) start(e.clientX, e.clientY, e);
+      });
+      node.addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+      node.addEventListener("mouseup", end);
+      node.addEventListener("mouseleave", cancel);
+      node.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        longFired = true;
+        cancel();
+        onLong();
+      });
+    }
+
+    function contactsKey() { return currentUser ? `callme_v3_contacts_${currentUser.uid}` : null; }
+    function historyKey() { return currentUser ? `callme_v3_incoming_history_${currentUser.uid}` : null; }
+
+    function readList(key, maxLen) {
+      if (!key) return [];
+      try {
+        const arr = JSON.parse(localStorage.getItem(key) || "[]");
+        if (!Array.isArray(arr)) return [];
+        return maxLen ? arr.slice(0, maxLen) : arr;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeList(key, arr, maxLen) {
+      if (!key) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(maxLen ? arr.slice(0, maxLen) : arr));
+      } catch (e) {}
+    }
+
+    function closeContactOverlays() {
+      pickedContactCode = null;
+      el("contactMenu").classList.add("hidden");
+      el("renameContactForm").classList.add("hidden");
+      el("renameInput").value = "";
+      el("contactsContainer").querySelectorAll(".person-item.picked").forEach(n => n.classList.remove("picked"));
+    }
+
+    function closeHistoryOverlays() {
+      pickedHistoryCode = null;
+      el("historyMenu").classList.add("hidden");
+      el("historyContainer").querySelectorAll(".person-item.picked").forEach(n => n.classList.remove("picked"));
+    }
+
+    function renderContacts() {
+      const list = readList(contactsKey());
+      const box = el("contactsContainer");
+      box.innerHTML = "";
+
+      if (!list.length) {
+        box.innerHTML = '<div class="placeholder-text">لا توجد جهات اتصال. اضغط + لإضافة كود صحيح</div>';
+        return;
+      }
+
+      list.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = `person-item${item.code === pickedContactCode ? " picked" : ""}`;
+        const label = (item.username || "").trim() || item.code;
+        row.innerHTML = `
+          <div class="person-left">
+            <div class="avatar-dot">${esc(initials(label))}</div>
+            <span class="person-name">${esc(label)}</span>
+          </div>
+          <span class="person-code">${esc(item.code)}</span>
+        `;
+        bindPress(
+          row,
+          () => {
+            closeHistoryOverlays();
+            pickedContactCode = item.code;
+            el("renameContactForm").classList.add("hidden");
+            el("contactMenuLabel").textContent = `${label} (${item.code})`;
+            el("contactMenu").classList.remove("hidden");
+            renderContacts();
+          },
+          () => {
+            closeContactOverlays();
+            closeHistoryOverlays();
+            selectPeer(item.code, item.username, item.uid);
+          }
+        );
+        box.appendChild(row);
+      });
+    }
+
+    function renderHistory() {
+      const list = readList(historyKey(), HISTORY_LIMIT);
+      const box = el("historyContainer");
+      el("historyCounter").textContent = `${list.length} / ${HISTORY_LIMIT}`;
+      box.innerHTML = "";
+
+      if (!list.length) {
+        box.innerHTML = '<div class="placeholder-text">لا توجد مكالمات واردة في السجل بعد</div>';
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        const row = document.createElement("div");
+        const isTopOrPicked = idx === 0 || item.code === pickedHistoryCode;
+        row.className = `person-item${isTopOrPicked ? " picked" : ""}`;
+        const label = (item.username || "").trim() || item.code;
+        row.innerHTML = `
+          <div class="person-left">
+            <div class="avatar-dot">${esc(initials(label))}</div>
+            <span class="person-name">${esc(label)}</span>
+          </div>
+          <span class="person-code">${esc(item.code)}</span>
+        `;
+        bindPress(
+          row,
+          () => {
+            closeContactOverlays();
+            pickedHistoryCode = item.code;
+            el("historyMenuLabel").textContent = `${label} (${item.code})`;
+            el("historyMenu").classList.remove("hidden");
+            renderHistory();
+          },
+          () => {
+            closeContactOverlays();
+            closeHistoryOverlays();
+            selectPeer(item.code, item.username, item.uid);
+          }
+        );
+        box.appendChild(row);
+      });
+    }
+
+    function upsertContact(entry) {
+      if (!currentUser || !entry || !/^\d{3}$/.test(String(entry.code || ""))) return false;
+      if (!entry.uid || entry.uid === currentUser.uid) return false;
+      const cleanName = String(entry.username || "").trim();
+      if (!cleanName) return false;
+
+      const list = readList(contactsKey());
+      const idx = list.findIndex(x => x.code === entry.code || x.uid === entry.uid);
+      const obj = { uid: entry.uid, username: cleanName, code: entry.code };
+      if (idx >= 0) list[idx] = obj;
+      else list.unshift(obj);
+
+      writeList(contactsKey(), list);
+      renderContacts();
+      return true;
+    }
+
+    function pushIncomingCallerToHistory(entry) {
+      if (!currentUser || !entry || !/^\d{3}$/.test(String(entry.code || ""))) return;
+      if (entry.uid && entry.uid === currentUser.uid) return;
+
+      const list = readList(historyKey(), HISTORY_LIMIT);
+      const prev = list.find(x => x.code === entry.code || (entry.uid && x.uid === entry.uid));
+      const nextItem = {
+        uid: (entry.uid || (prev && prev.uid) || "").trim(),
+        username: (entry.username || (prev && prev.username) || "").trim(),
+        code: entry.code
+      };
+      const rest = list.filter(x => x.code !== nextItem.code && (!nextItem.uid || x.uid !== nextItem.uid));
+      writeList(historyKey(), [nextItem, ...rest], HISTORY_LIMIT);
+      renderHistory();
+    }
+
+    async function lookupCode(raw) {
+      const code = String(raw || "").trim();
+      if (!/^\d{3}$/.test(code)) return null;
+      const codeSnap = await getDoc(doc(db, "callCodes", code));
+      if (!codeSnap.exists() || !codeSnap.data().uid) return null;
+      const uid = String(codeSnap.data().uid).trim();
+      if (!uid) return null;
+      const userSnap = await getDoc(doc(db, "users", uid));
+      if (!userSnap.exists()) return null;
+      const u = userSnap.data() || {};
+      const username = (u.username || "").trim();
+      const emailPrefix = u.email ? String(u.email).split("@")[0] : "";
+      return { uid, username, emailPrefix, code };
+    }
+
+    async function selectPeer(code, fallbackName, fallbackUid) {
       if (!currentUser) return;
-      const text = chatMessageInput.value.trim();
-      if (!text) return;
+      const cleanCode = String(code || "").trim();
+      if (!/^\d{3}$/.test(cleanCode)) return;
 
+      const saved = readList(contactsKey()).find(c => c.code === cleanCode);
+      let info = {
+        uid: fallbackUid || (saved && saved.uid) || "",
+        username: (saved && saved.username) || fallbackName || "",
+        code: cleanCode
+      };
+
+      const fresh = await lookupCode(cleanCode);
+      if (fresh) {
+        info = {
+          uid: fresh.uid,
+          username: (saved && saved.username) || fresh.username || fresh.emailPrefix || info.username,
+          code: cleanCode
+        };
+      }
+
+      el("peerCodeInput").value = info.code;
+      el("callStatusPeer").textContent = formatPeer(info.username, info.code);
+      el("chatHeaderPeer").textContent = formatPeer(info.username, info.code);
+
+      if (info.uid && info.uid !== currentUser.uid) {
+        const cid = [currentUser.uid, info.uid].sort().join("_");
+        activeChatPeer = info;
+        if (activeChatId !== cid || !unsubMessages) {
+          if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+          activeChatId = cid;
+          clearMsgSelection();
+          listenMessages(activeChatId, info);
+        }
+      }
+
+      setStatus(`تم تحديد ${formatPeer(info.username, info.code)}`);
+    }
+
+    // أزرار جهات الاتصال
+    el("toggleAddContactBtn").onclick = () => {
+      closeContactOverlays();
+      closeHistoryOverlays();
+      el("addContactForm").classList.toggle("hidden");
+      if (!el("addContactForm").classList.contains("hidden")) {
+        el("addContactCodeInput").value = "";
+        el("addContactCodeInput").focus();
+      }
+    };
+
+    el("cancelAddContactBtn").onclick = () => {
+      el("addContactForm").classList.add("hidden");
+      el("addContactCodeInput").value = "";
+    };
+
+    async function addContactAction() {
+      if (!currentUser) return;
+      const code = el("addContactCodeInput").value.trim();
+      if (!/^\d{3}$/.test(code)) return setStatus("أدخل كوداً صحيحاً من 3 أرقام.");
+
+      setStatus("جاري التحقق من الكود...");
+      const found = await lookupCode(code);
+      if (!found || !found.uid) {
+        return setStatus("هذا الكود غير صحيح ولا يخص أي مستخدم.");
+      }
+      if (found.uid === currentUser.uid) {
+        return setStatus("لا يمكنك إضافة كود حسابك الخاص.");
+      }
+
+      const displayName = found.username || found.emailPrefix || found.code;
+      upsertContact({ uid: found.uid, username: displayName, code: found.code });
+      el("addContactForm").classList.add("hidden");
+      el("addContactCodeInput").value = "";
+      setStatus(`تمت إضافة ${displayName} (${found.code})`);
+    }
+
+    el("saveContactBtn").onclick = addContactAction;
+    el("addContactCodeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); addContactAction(); }
+    });
+
+    el("startRenameBtn").onclick = () => {
+      if (!pickedContactCode) return;
+      const target = readList(contactsKey()).find(c => c.code === pickedContactCode);
+      if (!target) return;
+      el("renameInput").value = target.username || "";
+      el("renameContactForm").classList.remove("hidden");
+      el("renameInput").focus();
+    };
+
+    el("cancelRenameBtn").onclick = () => {
+      el("renameContactForm").classList.add("hidden");
+      el("renameInput").value = "";
+    };
+
+    el("saveRenameBtn").onclick = () => {
+      if (!pickedContactCode) return;
+      const newName = el("renameInput").value.trim();
+      if (!newName) return setStatus("أدخل الاسم الجديد.");
+      const list = readList(contactsKey());
+      const idx = list.findIndex(c => c.code === pickedContactCode);
+      if (idx >= 0) {
+        list[idx].username = newName;
+        writeList(contactsKey(), list);
+        if (el("peerCodeInput").value.trim() === pickedContactCode) {
+          el("callStatusPeer").textContent = formatPeer(newName, pickedContactCode);
+          el("chatHeaderPeer").textContent = formatPeer(newName, pickedContactCode);
+        }
+        setStatus("تمت إعادة التسمية.");
+      }
+      closeContactOverlays();
+      renderContacts();
+    };
+
+    el("removeContactBtn").onclick = () => {
+      if (!pickedContactCode) return;
+      const next = readList(contactsKey()).filter(c => c.code !== pickedContactCode);
+      writeList(contactsKey(), next);
+      closeContactOverlays();
+      renderContacts();
+      setStatus("تم حذف جهة الاتصال.");
+    };
+
+    el("closeContactMenuBtn").onclick = closeContactOverlays;
+
+    // أزرار السجل
+    el("addFromHistoryBtn").onclick = async () => {
+      if (!pickedHistoryCode) return;
+      const entry = readList(historyKey(), HISTORY_LIMIT).find(x => x.code === pickedHistoryCode);
+      if (!entry) return;
+      const found = await lookupCode(entry.code);
+      if (!found || !found.uid) {
+        closeHistoryOverlays();
+        return setStatus("هذا الكود غير مسجل لأي مستخدم حالياً.");
+      }
+      upsertContact({
+        uid: found.uid,
+        username: entry.username || found.username || found.emailPrefix || found.code,
+        code: entry.code
+      });
+      closeHistoryOverlays();
+      setStatus("تمت الإضافة إلى جهات الاتصال.");
+    };
+
+    el("deleteFromHistoryBtn").onclick = () => {
+      if (!pickedHistoryCode) return;
+      const next = readList(historyKey(), HISTORY_LIMIT).filter(x => x.code !== pickedHistoryCode);
+      writeList(historyKey(), next, HISTORY_LIMIT);
+      closeHistoryOverlays();
+      renderHistory();
+      setStatus("تم الحذف من السجل.");
+    };
+
+    el("closeHistoryMenuBtn").onclick = closeHistoryOverlays;
+
+    // إخفاء السجل في الدردشة وتوسيع صندوق الدردشة ليغطي مكانه
+    function switchMode(mode) {
+      const isCall = mode === "call";
+      el("tabCallBtn").classList.toggle("active", isCall);
+      el("tabChatBtn").classList.toggle("active", !isCall);
+      el("callPanel").classList.toggle("hidden", !isCall);
+      el("chatPanel").classList.toggle("hidden", isCall);
+      el("incomingHistorySection").classList.toggle("hidden", !isCall);
+
+      if (!isCall && currentUser && /^\d{3}$/.test(el("peerCodeInput").value.trim())) {
+        openChatByCode(el("peerCodeInput").value.trim());
+      }
+    }
+
+    el("tabCallBtn").onclick = () => switchMode("call");
+    el("tabChatBtn").onclick = () => switchMode("chat");
+
+    // الدردشة
+    function clearMsgSelection() {
+      selectedMsgId = null;
+      el("msgDeleteBar").classList.add("hidden");
+      el("messagesList").querySelectorAll(".bubble.selected").forEach(b => b.classList.remove("selected"));
+    }
+
+    function fmtClock(ts) {
+      if (!ts) return "";
+      return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function listenMessages(chatId, peer) {
+      const q = query(
+        collection(db, "chats", chatId, "messages"),
+        orderBy("createdAt", "asc"),
+        limit(100)
+      );
+      unsubMessages = onSnapshot(q, (snap) => {
+        const box = el("messagesList");
+        box.innerHTML = "";
+        if (selectedMsgId && !snap.docs.some(d => d.id === selectedMsgId)) {
+          clearMsgSelection();
+        }
+        if (snap.empty) {
+          box.innerHTML = '<div class="placeholder-text" style="margin:auto;">لا توجد رسائل بعد</div>';
+          return;
+        }
+        snap.forEach((d) => {
+          const m = d.data();
+          const mine = m.senderId === currentUser.uid;
+          const b = document.createElement("div");
+          b.className = `bubble ${mine ? "me" : "other"}${d.id === selectedMsgId ? " selected" : ""}`;
+          b.innerHTML = `
+            <div>${esc(m.text || "")}</div>
+            <div class="bubble-time">${mine ? "أنت" : esc(m.senderName || peer.username || peer.code)} • ${fmtClock(m.createdAt)}</div>
+          `;
+          bindPress(b, () => {
+            clearMsgSelection();
+            selectedMsgId = d.id;
+            b.classList.add("selected");
+            el("msgDeleteBar").classList.remove("hidden");
+          }, null);
+          box.appendChild(b);
+        });
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    async function openChatByCode(raw) {
+      if (!currentUser) return;
+      const code = String(raw || "").trim();
+      if (!/^\d{3}$/.test(code)) return setStatus("أدخل كوداً صحيحاً من 3 أرقام.");
+      const found = await lookupCode(code);
+      if (!found) return setStatus("الكود غير موجود.");
+      if (found.uid === currentUser.uid) return setStatus("لا يمكنك مراسلة نفس الحساب.");
+
+      const name = found.username || found.emailPrefix || found.code;
+      const peer = { uid: found.uid, username: name, code: found.code };
+      const cid = [currentUser.uid, found.uid].sort().join("_");
+      activeChatPeer = peer;
+      el("chatHeaderPeer").textContent = formatPeer(name, found.code);
+
+      if (activeChatId === cid && unsubMessages) return;
+      if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+      activeChatId = cid;
+      clearMsgSelection();
+      listenMessages(cid, peer);
+    }
+
+    el("openChatNowBtn").onclick = () => openChatByCode(el("peerCodeInput").value.trim());
+
+    el("deleteSelectedMsgBtn").onclick = async () => {
+      if (!activeChatId || !selectedMsgId) return;
+      const id = selectedMsgId;
+      clearMsgSelection();
+      try {
+        await deleteDoc(doc(db, "chats", activeChatId, "messages", id));
+        setStatus("تم حذف الرسالة.");
+      } catch (e) {
+        setStatus("تعذر حذف الرسالة.");
+      }
+    };
+
+    el("cancelMsgSelectBtn").onclick = clearMsgSelection;
+
+    el("clearChatBtn").onclick = async () => {
+      if (!currentUser) return;
+      if (!activeChatId && /^\d{3}$/.test(el("peerCodeInput").value.trim())) {
+        await openChatByCode(el("peerCodeInput").value.trim());
+      }
+      if (!activeChatId) return setStatus("افتح محادثة أولاً.");
+      try {
+        const snap = await getDocs(collection(db, "chats", activeChatId, "messages"));
+        await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+        clearMsgSelection();
+        setStatus("تم حذف المحادثة.");
+      } catch (e) {
+        setStatus("تعذر حذف المحادثة.");
+      }
+    };
+
+    async function sendChat() {
+      if (!currentUser) return;
+      const text = el("msgTextInput").value.trim();
+      if (!text) return;
       if (!activeChatId || !activeChatPeer) {
-        await openChatWithCode(targetCodeInput.value.trim());
+        await openChatByCode(el("peerCodeInput").value.trim());
       }
       if (!activeChatId || !activeChatPeer) return;
 
-      recordContactInHistory(activeChatPeer);
-      chatMessageInput.value = "";
+      el("msgTextInput").value = "";
       try {
         await addDoc(collection(db, "chats", activeChatId, "messages"), {
           type: "text",
           text,
           senderId: currentUser.uid,
-          senderName: deriveDisplayName(currentUser),
-          senderCode: myCallCode || "",
+          senderName: getUserDisplay(currentUser),
+          senderCode: myCode || "",
           receiverId: activeChatPeer.uid,
           createdAt: Date.now()
         });
       } catch (e) {
-        setStatus("تعذر إرسال الرسالة: " + e.message);
+        setStatus("تعذر إرسال الرسالة.");
       }
     }
 
-    sendMsgBtn.onclick = sendTextMessage;
-    chatMessageInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        sendTextMessage();
-      }
+    el("sendTextBtn").onclick = sendChat;
+    el("msgTextInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); sendChat(); }
     });
 
-    copyCodeBtn.onclick = async () => {
-      if (!myCallCode) return;
-      try {
-        await navigator.clipboard.writeText(myCallCode);
-        setStatus("تم نسخ كود الاتصال: " + myCallCode);
-      } catch (e) {
-        setStatus("كود اتصالك: " + myCallCode);
+    // كود المستخدم والمصادقة
+    function rand3() { return String(Math.floor(100 + Math.random() * 900)); }
+
+    async function ensureUserCode(uid) {
+      const uRef = doc(db, "users", uid);
+      const uSnap = await getDoc(uRef);
+      const savedCode = uSnap.exists() ? uSnap.data().callCode : null;
+      if (savedCode && /^\d{3}$/.test(String(savedCode))) {
+        await setDoc(doc(db, "callCodes", String(savedCode)), { uid }, { merge: true });
+        return String(savedCode);
       }
+      let code = rand3();
+      for (let i = 0; i < 20; i++) {
+        const cand = rand3();
+        const cSnap = await getDoc(doc(db, "callCodes", cand));
+        if (!cSnap.exists() || cSnap.data().uid === uid) { code = cand; break; }
+      }
+      await setDoc(doc(db, "callCodes", code), { uid }, { merge: true });
+      await setDoc(uRef, { callCode: code }, { merge: true });
+      return code;
+    }
+
+    el("copyCodeBtn").onclick = async () => {
+      if (!myCode) return;
+      try { await navigator.clipboard.writeText(myCode); setStatus("تم نسخ الكود: " + myCode); }
+      catch (e) { setStatus("كودك: " + myCode); }
     };
 
-    async function handleSignup() {
-      const uname = usernameInput.value.trim();
-      const email = emailInput.value.trim();
-      const pass = passwordInput.value;
-
-      if (signupNameWrap.classList.contains("hidden")) {
-        signupNameWrap.classList.remove("hidden");
-        usernameInput.focus();
+    async function doSignup() {
+      const uname = el("nameInput").value.trim();
+      const email = el("emailInput").value.trim();
+      const pass = el("passInput").value;
+      if (el("nameFieldWrap").classList.contains("hidden")) {
+        el("nameFieldWrap").classList.remove("hidden");
+        el("nameInput").focus();
         return setStatus("أدخل اسم المستخدم ثم اضغط حساب جديد مرة أخرى.");
       }
       if (!uname) return setStatus("يرجى إدخال اسم المستخدم.");
       if (!email || !pass) return setStatus("يرجى إدخال البريد الإلكتروني وكلمة المرور.");
-
       try {
         setStatus("جاري إنشاء الحساب...");
-        pendingSignupUsername = uname;
+        signupNameTemp = uname;
         await createUserWithEmailAndPassword(auth, email, pass);
       } catch (e) {
-        pendingSignupUsername = null;
+        signupNameTemp = null;
         setStatus(e.message || "تعذر إنشاء الحساب.");
       }
     }
 
-    async function handleLogin() {
-      const email = emailInput.value.trim();
-      const pass = passwordInput.value;
+    async function doLogin() {
+      const email = el("emailInput").value.trim();
+      const pass = el("passInput").value;
       if (!email || !pass) return setStatus("يرجى إدخال البريد الإلكتروني وكلمة المرور.");
-
       try {
         setStatus("جاري تسجيل الدخول...");
         await signInWithEmailAndPassword(auth, email, pass);
@@ -1586,40 +1339,37 @@
       }
     }
 
-    window.__callmeSignup = handleSignup;
-    window.__callmeLogin = handleLogin;
-    signupBtn.onclick = handleSignup;
-    loginBtn.onclick = handleLogin;
+    window.__appSignup = doSignup;
+    window.__appLogin = doLogin;
+    el("createAccBtn").onclick = doSignup;
+    el("signInBtn").onclick = doLogin;
 
-    logoutBtn.onclick = async () => {
-      await cleanupCall(false);
-      if (unsubIncomingCalls) { unsubIncomingCalls(); unsubIncomingCalls = null; }
-      if (unsubChatMessages) { unsubChatMessages(); unsubChatMessages = null; }
+    el("signOutBtn").onclick = async () => {
+      await teardownCall(false);
+      if (unsubIncoming) { unsubIncoming(); unsubIncoming = null; }
+      if (unsubMessages) { unsubMessages(); unsubMessages = null; }
       activeChatId = null;
       activeChatPeer = null;
-      clearSelectedMessage();
-      hideContactMenus();
-      hideHistoryMenus();
+      clearMsgSelection();
+      closeContactOverlays();
+      closeHistoryOverlays();
       await signOut(auth);
     };
 
-    async function saveFcmTokenIfNeeded(uid) {
-      const token = pendingFcmToken || window.__PENDING_FCM_TOKEN__;
-      if (!uid || !token) return;
-      try {
-        await setDoc(doc(db, "users", uid), { fcmToken: token }, { merge: true });
-        pendingFcmToken = null;
-      } catch (e) {}
+    async function flushPushToken(uid) {
+      const t = pendingToken || window.__PENDING_FCM_TOKEN__;
+      if (!uid || !t) return;
+      try { await setDoc(doc(db, "users", uid), { fcmToken: t }, { merge: true }); pendingToken = null; } catch (e) {}
     }
 
-    window.registerFcmToken = async function(token) {
-      if (!token) return;
-      pendingFcmToken = token;
-      window.__PENDING_FCM_TOKEN__ = token;
-      if (currentUser) await saveFcmTokenIfNeeded(currentUser.uid);
+    window.registerFcmToken = async (t) => {
+      if (!t) return;
+      pendingToken = t;
+      window.__PENDING_FCM_TOKEN__ = t;
+      if (currentUser) await flushPushToken(currentUser.uid);
     };
 
-    async function sendPushNotification(targetUid, title, body, callId) {
+    async function notifyRemote(targetUid, title, body, callId) {
       if (!PUSH_WEBHOOK_URL || !targetUid) return;
       try {
         await fetch(PUSH_WEBHOOK_URL, {
@@ -1627,11 +1377,11 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             targetUid,
-            title: title || "مكالمة واردة",
-            body: body || "لديك مكالمة واردة على Call_me",
+            title,
+            body,
             callId: callId || "",
-            callerCode: myCallCode || "",
-            callerName: deriveDisplayName(currentUser)
+            callerCode: myCode || "",
+            callerName: getUserDisplay(currentUser)
           })
         });
       } catch (e) {}
@@ -1640,283 +1390,277 @@
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (user) {
-        authSection.classList.add("hidden");
-        mainSection.classList.remove("hidden");
-        const userRef = doc(db, "users", user.uid);
-        const snap = await getDoc(userRef);
-        const existingData = snap.exists() ? snap.data() : {};
+        el("authBox").classList.add("hidden");
+        el("mainBox").classList.remove("hidden");
 
-        myUsername = (pendingSignupUsername || existingData.username || "").trim();
-        pendingSignupUsername = null;
-        myCallCode = await ensureCallCodeForUser(user.uid);
-        myCallCodeEl.textContent = myCallCode;
-        headerTitle.textContent = deriveDisplayName(user);
+        const uRef = doc(db, "users", user.uid);
+        const uSnap = await getDoc(uRef);
+        const uData = uSnap.exists() ? uSnap.data() : {};
 
-        await setDoc(userRef, {
+        myName = (signupNameTemp || uData.username || "").trim();
+        signupNameTemp = null;
+        myCode = await ensureUserCode(user.uid);
+
+        el("userNameTitle").textContent = getUserDisplay(user);
+        el("myCodeText").textContent = myCode;
+
+        await setDoc(uRef, {
           email: user.email,
-          username: myUsername,
-          callCode: myCallCode,
+          username: myName,
+          callCode: myCode,
           updatedAt: Date.now()
         }, { merge: true });
 
-        await saveFcmTokenIfNeeded(user.uid);
+        await flushPushToken(user.uid);
         renderContacts();
-        renderCallHistory();
-        listenForIncomingCalls(user.uid);
-        setStatus("جاهز للاتصال والدردشة.");
+        renderHistory();
+        switchMode("call");
+        watchIncoming(user.uid);
+        setStatus("جاهز للاستخدام.");
       } else {
-        myUsername = null;
-        myCallCode = null;
-        myCallCodeEl.textContent = "---";
-        headerTitle.textContent = "حسابي";
-        contactsList.innerHTML = '<div class="empty-msg">لا توجد جهات اتصال بعد. اضغط + لإضافة كود</div>';
-        callHistoryList.innerHTML = '<div class="empty-msg">لا يوجد متصلون في السجل بعد</div>';
-        historyCount.textContent = `0 / ${MAX_HISTORY_ITEMS}`;
-        authSection.classList.remove("hidden");
-        mainSection.classList.add("hidden");
-        callPeerLabel.textContent = "جاهز للاتصال";
+        myName = "";
+        myCode = "";
+        el("userNameTitle").textContent = "حسابي";
+        el("myCodeText").textContent = "---";
+        el("authBox").classList.remove("hidden");
+        el("mainBox").classList.add("hidden");
+        el("callStatusPeer").textContent = "جاهز للاتصال";
         setStatus("سجّل الدخول أو أنشئ حساباً.");
       }
     });
 
-    function createPeerConnection() {
-      const peer = new RTCPeerConnection(rtcConfig);
-      const remoteStream = new MediaStream();
-      remoteAudio.srcObject = remoteStream;
-
-      if (localStream) {
-        localStream.getTracks().forEach((track) => peer.addTrack(track, localStream));
-      }
-
-      peer.ontrack = (event) => {
-        event.streams[0].getTracks().forEach((track) => remoteStream.addTrack(track));
-        remoteAudio.play().catch(() => {});
-      };
-
-      peer.onconnectionstatechange = () => {
-        if (peer.connectionState === "connected") {
-          setStatus("المكالمة متصلة.");
-          startTimer();
-        } else if (["failed", "disconnected", "closed"].includes(peer.connectionState)) {
-          cleanupCall(true);
-        }
-      };
-
-      return peer;
+    // المكالمات الصوتية WebRTC
+    function startClock() {
+      stopClock();
+      callSecs = 0;
+      el("callClock").textContent = "00:00";
+      clockTimer = setInterval(() => {
+        callSecs++;
+        const m = String(Math.floor(callSecs / 60)).padStart(2, "0");
+        const s = String(callSecs % 60).padStart(2, "0");
+        el("callClock").textContent = `${m}:${s}`;
+      }, 1000);
     }
 
-    async function ensureMicrophone() {
-      if (localStream) return localStream;
-      localStream = await navigator.mediaDevices.getUserMedia({
+    function stopClock() {
+      if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+      el("callClock").textContent = "00:00";
+    }
+
+    async function openMic() {
+      if (micStream) return micStream;
+      micStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
         video: false
       });
-      return localStream;
+      return micStream;
     }
 
-    function listenForIncomingCalls(myUid) {
-      if (unsubIncomingCalls) unsubIncomingCalls();
-      const q = query(collection(db, "calls"), where("calleeId", "==", myUid));
-      unsubIncomingCalls = onSnapshot(q, (snapshot) => {
-        snapshot.docChanges().forEach(async (change) => {
-          const data = change.doc.data();
-          if ((change.type === "added" || change.type === "modified") && data.status === "calling" && !activeCallId) {
-            incomingCallDoc = change.doc;
-            const peerText = formatPeerDisplay(data.callerName, data.callerCode);
-            recordContactInHistory({
-              uid: data.callerId || "",
-              username: data.callerName || "",
-              code: data.callerCode || ""
-            });
-            callPeerLabel.textContent = peerText;
-            answerBtn.disabled = false;
-            hangupBtn.disabled = false;
-            setStatus(`مكالمة واردة من ${peerText}`);
-            setActiveTab("call");
+    function makePeer() {
+      const conn = new RTCPeerConnection(rtcConfig);
+      const stream = new MediaStream();
+      el("remoteAudio").srcObject = stream;
+      if (micStream) micStream.getTracks().forEach(t => conn.addTrack(t, micStream));
+      conn.ontrack = (ev) => {
+        ev.streams[0].getTracks().forEach(t => stream.addTrack(t));
+        el("remoteAudio").play().catch(() => {});
+      };
+      conn.onconnectionstatechange = () => {
+        if (conn.connectionState === "connected") {
+          setStatus("المكالمة متصلة.");
+          startClock();
+        } else if (["failed", "disconnected", "closed"].includes(conn.connectionState)) {
+          teardownCall(true);
+        }
+      };
+      return conn;
+    }
+
+    function watchIncoming(uid) {
+      if (unsubIncoming) unsubIncoming();
+      const q = query(collection(db, "calls"), where("calleeId", "==", uid));
+      unsubIncoming = onSnapshot(q, (snap) => {
+        snap.docChanges().forEach(async (ch) => {
+          const d = ch.doc.data();
+          if ((ch.type === "added" || ch.type === "modified") && d.status === "calling" && !activeCallId) {
+            incomingSnapDoc = ch.doc;
+            const label = formatPeer(d.callerName, d.callerCode);
+            pushIncomingCallerToHistory({ uid: d.callerId || "", username: d.callerName || "", code: d.callerCode || "" });
+            el("callStatusPeer").textContent = label;
+            el("acceptCallBtn").disabled = false;
+            el("endCallBtn").disabled = false;
+            setStatus(`مكالمة واردة من ${label}`);
+            switchMode("call");
           }
-          if (change.type === "modified" && data.status === "ended" && activeCallId === change.doc.id) {
-            await cleanupCall(false);
+          if (ch.type === "modified" && d.status === "ended" && activeCallId === ch.doc.id) {
+            await teardownCall(false);
             setStatus("تم إنهاء المكالمة.");
           }
         });
       });
     }
 
-    callBtn.onclick = async () => {
-      const targetInfo = await resolveTargetUser(targetCodeInput.value);
-      if (!targetInfo) return setStatus("أدخل كوداً صحيحاً من 3 أرقام.");
-      if (targetInfo.uid === currentUser.uid) return setStatus("لا يمكنك الاتصال بنفس الكود.");
+    el("startCallBtn").onclick = async () => {
+      const target = await lookupCode(el("peerCodeInput").value);
+      if (!target) return setStatus("أدخل كوداً صحيحاً من 3 أرقام.");
+      if (target.uid === currentUser.uid) return setStatus("لا يمكنك الاتصال بنفس الكود.");
 
       try {
-        const displayName = targetInfo.username || targetInfo.emailPrefix || targetInfo.code;
-        recordContactInHistory({ uid: targetInfo.uid, username: displayName, code: targetInfo.code });
-        setStatus("جاري تجهيز المكالمة...");
-        await ensureMicrophone();
-        pc = createPeerConnection();
+        const name = target.username || target.emailPrefix || target.code;
+        setStatus("جاري تجهيز الاتصال...");
+        await openMic();
+        pc = makePeer();
 
-        const peerDisplay = formatPeerDisplay(displayName, targetInfo.code);
-        callPeerLabel.textContent = peerDisplay;
+        const peerLabel = formatPeer(name, target.code);
+        el("callStatusPeer").textContent = peerLabel;
 
-        const callDocRef = doc(collection(db, "calls"));
-        activeCallId = callDocRef.id;
+        const callRef = doc(collection(db, "calls"));
+        activeCallId = callRef.id;
+        const callerIce = collection(callRef, "callerCandidates");
+        const calleeIce = collection(callRef, "calleeCandidates");
 
-        const callerCandidatesCol = collection(callDocRef, "callerCandidates");
-        const calleeCandidatesCol = collection(callDocRef, "calleeCandidates");
-
-        pc.onicecandidate = (event) => {
-          if (event.candidate) addDoc(callerCandidatesCol, event.candidate.toJSON());
+        pc.onicecandidate = (ev) => {
+          if (ev.candidate) addDoc(callerIce, ev.candidate.toJSON());
         };
 
         const offer = await pc.createOffer();
         await pc.setLocalDescription(offer);
 
-        await setDoc(callDocRef, {
+        await setDoc(callRef, {
           callerId: currentUser.uid,
-          callerName: deriveDisplayName(currentUser),
-          callerCode: myCallCode || "",
-          calleeId: targetInfo.uid,
-          calleeName: displayName,
-          calleeCode: targetInfo.code,
+          callerName: getUserDisplay(currentUser),
+          callerCode: myCode || "",
+          calleeId: target.uid,
+          calleeName: name,
+          calleeCode: target.code,
           status: "calling",
           offer: { type: offer.type, sdp: offer.sdp },
           createdAt: Date.now()
         });
 
-        await sendPushNotification(
-          targetInfo.uid,
-          "مكالمة واردة",
-          `اتصال من ${formatPeerDisplay(deriveDisplayName(currentUser), myCallCode)}`,
-          callDocRef.id
-        );
+        await notifyRemote(target.uid, "مكالمة واردة", `اتصال من ${formatPeer(getUserDisplay(currentUser), myCode)}`, callRef.id);
 
-        callBtn.disabled = true;
-        hangupBtn.disabled = false;
-        muteBtn.disabled = false;
-        setStatus(`جاري الاتصال بـ ${peerDisplay}...`);
+        el("startCallBtn").disabled = true;
+        el("endCallBtn").disabled = false;
+        el("toggleMuteBtn").disabled = false;
+        setStatus(`جاري الاتصال بـ ${peerLabel}...`);
 
-        unsubCallDoc = onSnapshot(callDocRef, async (snap) => {
-          const data = snap.data();
+        unsubCall = onSnapshot(callRef, async (s) => {
+          const data = s.data();
           if (!data) return;
           if (data.answer && pc && !pc.currentRemoteDescription) {
             await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
             setStatus("تم الرد، جاري ربط الصوت...");
           }
           if (data.status === "ended") {
-            await cleanupCall(false);
+            await teardownCall(false);
             setStatus("تم إنهاء المكالمة.");
           }
         });
 
-        unsubCalleeCandidates = onSnapshot(calleeCandidatesCol, (snap) => {
-          snap.docChanges().forEach((change) => {
-            if (change.type === "added" && pc) {
-              pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
+        unsubCalleeIce = onSnapshot(calleeIce, (s) => {
+          s.docChanges().forEach((ch) => {
+            if (ch.type === "added" && pc) {
+              pc.addIceCandidate(new RTCIceCandidate(ch.doc.data())).catch(() => {});
             }
           });
         });
       } catch (e) {
-        setStatus("خطأ في الاتصال: " + e.message);
-        await cleanupCall(false);
+        setStatus("تعذر بدء المكالمة: " + e.message);
+        await teardownCall(false);
       }
     };
 
-    answerBtn.onclick = async () => {
-      if (!incomingCallDoc) return;
-      const callDocRef = incomingCallDoc.ref;
-      const data = incomingCallDoc.data();
+    el("acceptCallBtn").onclick = async () => {
+      if (!incomingSnapDoc) return;
+      const callRef = incomingSnapDoc.ref;
+      const data = incomingSnapDoc.data();
 
       try {
-        recordContactInHistory({
-          uid: data.callerId || "",
-          username: data.callerName || "",
-          code: data.callerCode || ""
-        });
-        setStatus("جاري الرد على المكالمة...");
-        await ensureMicrophone();
-        pc = createPeerConnection();
-        activeCallId = callDocRef.id;
-        callPeerLabel.textContent = formatPeerDisplay(data.callerName, data.callerCode);
+        pushIncomingCallerToHistory({ uid: data.callerId || "", username: data.callerName || "", code: data.callerCode || "" });
+        setStatus("جاري الرد...");
+        await openMic();
+        pc = makePeer();
+        activeCallId = callRef.id;
+        el("callStatusPeer").textContent = formatPeer(data.callerName, data.callerCode);
 
-        const callerCandidatesCol = collection(callDocRef, "callerCandidates");
-        const calleeCandidatesCol = collection(callDocRef, "calleeCandidates");
+        const callerIce = collection(callRef, "callerCandidates");
+        const calleeIce = collection(callRef, "calleeCandidates");
 
-        pc.onicecandidate = (event) => {
-          if (event.candidate) addDoc(calleeCandidatesCol, event.candidate.toJSON());
+        pc.onicecandidate = (ev) => {
+          if (ev.candidate) addDoc(calleeIce, ev.candidate.toJSON());
         };
 
         await pc.setRemoteDescription(new RTCSessionDescription(data.offer));
         const answer = await pc.createAnswer();
         await pc.setLocalDescription(answer);
 
-        await updateDoc(callDocRef, {
+        await updateDoc(callRef, {
           answer: { type: answer.type, sdp: answer.sdp },
           status: "answered"
         });
 
-        answerBtn.disabled = true;
-        callBtn.disabled = true;
-        hangupBtn.disabled = false;
-        muteBtn.disabled = false;
+        el("acceptCallBtn").disabled = true;
+        el("startCallBtn").disabled = true;
+        el("endCallBtn").disabled = false;
+        el("toggleMuteBtn").disabled = false;
 
-        unsubCallDoc = onSnapshot(callDocRef, async (snap) => {
-          const updated = snap.data();
-          if (updated && updated.status === "ended") {
-            await cleanupCall(false);
+        unsubCall = onSnapshot(callRef, async (s) => {
+          const up = s.data();
+          if (up && up.status === "ended") {
+            await teardownCall(false);
             setStatus("تم إنهاء المكالمة.");
           }
         });
 
-        unsubCallerCandidates = onSnapshot(callerCandidatesCol, (snap) => {
-          snap.docChanges().forEach((change) => {
-            if (change.type === "added" && pc) {
-              pc.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(() => {});
+        unsubCallerIce = onSnapshot(callerIce, (s) => {
+          s.docChanges().forEach((ch) => {
+            if (ch.type === "added" && pc) {
+              pc.addIceCandidate(new RTCIceCandidate(ch.doc.data())).catch(() => {});
             }
           });
         });
       } catch (e) {
-        setStatus("خطأ أثناء الرد: " + e.message);
-        await cleanupCall(false);
+        setStatus("تعذر الرد: " + e.message);
+        await teardownCall(false);
       }
     };
 
-    muteBtn.onclick = () => {
-      if (!localStream) return;
+    el("toggleMuteBtn").onclick = () => {
+      if (!micStream) return;
       isMuted = !isMuted;
-      localStream.getAudioTracks().forEach((t) => (t.enabled = !isMuted));
-      muteBtn.textContent = isMuted ? "إلغاء الكتم" : "كتم الصوت";
+      micStream.getAudioTracks().forEach(t => (t.enabled = !isMuted));
+      el("toggleMuteBtn").textContent = isMuted ? "إلغاء الكتم" : "كتم الصوت";
     };
 
-    hangupBtn.onclick = async () => {
-      await cleanupCall(true);
+    el("endCallBtn").onclick = async () => {
+      await teardownCall(true);
       setStatus("تم إنهاء المكالمة.");
     };
 
-    async function cleanupCall(notifyRemote) {
-      stopTimer();
-      if (unsubCallDoc) { unsubCallDoc(); unsubCallDoc = null; }
-      if (unsubCallerCandidates) { unsubCallerCandidates(); unsubCallerCandidates = null; }
-      if (unsubCalleeCandidates) { unsubCalleeCandidates(); unsubCalleeCandidates = null; }
+    async function teardownCall(notifyPeer) {
+      stopClock();
+      if (unsubCall) { unsubCall(); unsubCall = null; }
+      if (unsubCallerIce) { unsubCallerIce(); unsubCallerIce = null; }
+      if (unsubCalleeIce) { unsubCalleeIce(); unsubCalleeIce = null; }
 
-      if (notifyRemote && activeCallId) {
+      if (notifyPeer && activeCallId) {
         try { await updateDoc(doc(db, "calls", activeCallId), { status: "ended" }); } catch (e) {}
       }
 
       if (pc) { pc.close(); pc = null; }
-      if (localStream) {
-        localStream.getTracks().forEach((t) => t.stop());
-        localStream = null;
-      }
+      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
 
-      remoteAudio.srcObject = null;
+      el("remoteAudio").srcObject = null;
       activeCallId = null;
-      incomingCallDoc = null;
+      incomingSnapDoc = null;
       isMuted = false;
-      muteBtn.textContent = "كتم الصوت";
-      callPeerLabel.textContent = "جاهز للاتصال";
-      callBtn.disabled = false;
-      answerBtn.disabled = true;
-      muteBtn.disabled = true;
-      hangupBtn.disabled = true;
+      el("toggleMuteBtn").textContent = "كتم الصوت";
+      el("callStatusPeer").textContent = "جاهز للاتصال";
+      el("startCallBtn").disabled = false;
+      el("acceptCallBtn").disabled = true;
+      el("toggleMuteBtn").disabled = true;
+      el("endCallBtn").disabled = true;
     }
   </script>
 </body>
