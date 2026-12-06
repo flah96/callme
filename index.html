@@ -6,15 +6,16 @@
   <title>Call_me</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: rgba(17, 24, 39, 0.85);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --accent: #3b82f6;
-      --accent-2: #2563eb;
-      --danger: #ef4444;
-      --warn: #f59e0b;
+      --bg: #0b111e;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.16);
+      --danger: #dc2626;
+      --warn: #d97706;
     }
 
     * {
@@ -27,241 +28,331 @@
       margin: 0;
       min-height: 100dvh;
       background:
-        radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.18), transparent 45%),
-        radial-gradient(circle at 85% 90%, rgba(37, 99, 235, 0.12), transparent 45%),
+        radial-gradient(circle at 50% -15%, rgba(37, 99, 235, 0.22), transparent 50%),
         var(--bg);
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .app {
       width: 100%;
       max-width: 420px;
       background: var(--surface);
-      backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
     .brand {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      min-width: 0;
     }
 
     .logo {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #0284c7);
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.28);
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand span {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
     .pill {
-      font-size: 11px;
-      padding: 6px 10px;
+      font-size: 10.5px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.12);
+      background: var(--accent-soft);
       color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      font-weight: 600;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid var(--border);
-      padding: 5px;
-      border-radius: 16px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      padding: 10px;
-      border: 0;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--muted);
+      border: 1px solid rgba(59, 130, 246, 0.28);
       font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25);
+      flex-shrink: 0;
     }
 
     .field {
       width: 100%;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 13px;
       border: 1px solid var(--border);
-      background: rgba(7, 11, 20, 0.75);
+      background: var(--surface-2);
       color: var(--text);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.15s;
     }
 
     .field:focus {
-      border-color: var(--accent);
+      border-color: #3b82f6;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 14px;
       border: 0;
-      border-radius: 14px;
-      font-size: 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      transition: transform 0.12s, opacity 0.2s;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      transition: transform 0.1s, opacity 0.15s;
     }
 
     .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
     .btn.ghost {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
     }
     .btn.danger {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      background: linear-gradient(135deg, #ef4444, var(--danger));
     }
     .btn.warn {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
+      background: linear-gradient(135deg, #f59e0b, var(--warn));
     }
 
-    .profile-card {
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .code-row {
+    .my-code-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(59, 130, 246, 0.08);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .my-code-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .my-code-label {
+      font-size: 11.5px;
+      color: var(--muted);
     }
 
     .code-value {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: 3px;
       color: #60a5fa;
       font-variant-numeric: tabular-nums;
     }
 
-    .history-card {
-      background: rgba(7, 11, 20, 0.65);
+    .panel-card {
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .history-header {
+    .panel-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #93c5fd;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .history-list {
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .panel-badge {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.65);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .plus-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: var(--accent-soft);
+      color: #60a5fa;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .inline-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .inline-bar .field {
+      margin-bottom: 0;
+      padding: 9px 11px;
+      font-size: 13px;
+      background: var(--surface);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .context-menu {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      font-size: 12px;
+    }
+
+    .contact-scroll {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      max-height: 156px;
+      overflow-y: auto;
+      user-select: none;
     }
 
-    .history-item {
+    .contact-tile {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .contact-tile:hover {
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .contact-tile.active-tile {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: rgba(37, 99, 235, 0.12);
+    }
+
+    .tile-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
       font-size: 13px;
-    }
-
-    .history-item:hover {
-      background: rgba(59, 130, 246, 0.12);
-      border-color: rgba(59, 130, 246, 0.35);
-    }
-
-    .history-item.top-item {
-      border-color: rgba(59, 130, 246, 0.45);
-      background: rgba(59, 130, 246, 0.09);
-    }
-
-    .history-name {
       font-weight: 700;
-      color: var(--text);
+      display: grid;
+      place-items: center;
     }
 
-    .history-code {
-      font-weight: 800;
+    .tile-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile-code {
+      font-size: 12px;
+      font-weight: 700;
       color: #60a5fa;
       font-variant-numeric: tabular-nums;
       letter-spacing: 1px;
+      flex-shrink: 0;
     }
 
-    .history-empty {
+    .empty-msg {
       text-align: center;
       color: var(--muted);
       font-size: 12px;
-      padding: 8px 4px;
+      padding: 10px 6px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
     }
 
     .call-stage {
@@ -270,25 +361,26 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 118px;
-      padding: 16px 12px;
-      margin: 12px 0;
-      border-radius: 18px;
-      background: rgba(7, 11, 20, 0.55);
+      min-height: 108px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
     }
 
     .center-label {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
     }
 
     .timer {
       font-variant-numeric: tabular-nums;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
-      margin-top: 8px;
+      margin-top: 6px;
+      color: #93c5fd;
     }
 
     .chat-header-bar {
@@ -296,12 +388,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      background: rgba(7, 11, 20, 0.65);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 13px;
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
     }
 
     .chat-actions-inline {
@@ -310,15 +402,15 @@
     }
 
     .chat-box {
-      height: 240px;
+      height: 220px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
       padding: 12px;
-      margin-bottom: 10px;
-      border-radius: 18px;
-      background: rgba(7, 11, 20, 0.6);
+      margin-bottom: 8px;
+      border-radius: 16px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       user-select: none;
     }
@@ -327,35 +419,33 @@
       max-width: 84%;
       padding: 9px 12px;
       border-radius: 14px;
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.45;
       word-break: break-word;
       cursor: pointer;
-      transition: transform 0.1s, box-shadow 0.15s;
     }
 
     .msg.selected {
       box-shadow: 0 0 0 2px #ef4444;
-      transform: scale(0.98);
     }
 
     .msg.mine {
       align-self: flex-start;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
       color: #fff;
       border-bottom-right-radius: 4px;
     }
 
     .msg.theirs {
       align-self: flex-end;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       border-bottom-left-radius: 4px;
     }
 
     .msg-meta {
-      font-size: 10.5px;
+      font-size: 10px;
       opacity: 0.75;
       margin-top: 4px;
       text-align: left;
@@ -368,9 +458,9 @@
       gap: 8px;
       border-radius: 12px;
       padding: 8px 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-size: 12px;
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
@@ -388,12 +478,12 @@
 
     .chat-send-row .send-btn {
       width: auto;
-      padding: 13px 16px;
+      padding: 12px 15px;
     }
 
     .status {
-      margin-top: 12px;
-      font-size: 12.5px;
+      margin-top: 10px;
+      font-size: 12px;
       color: #93c5fd;
       text-align: center;
       min-height: 18px;
@@ -407,12 +497,12 @@
     <div class="brand">
       <div class="brand-left">
         <div class="logo">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
         </div>
         <div>
-          <h1 id="headerTitle">Call_me</h1>
+          <h1 id="headerTitle">حسابي</h1>
           <span>مكالمات ورسائل فورية</span>
         </div>
       </div>
@@ -432,21 +522,65 @@
     </div>
 
     <div id="mainSection" class="hidden">
-      <div class="profile-card">
-        <div class="code-row">
-          <span style="font-size:12.5px; color:var(--muted);">كود اتصالك (3 أرقام):</span>
+      <div class="my-code-banner">
+        <div class="my-code-meta">
+          <span class="my-code-label">كود اتصالك (3 أرقام)</span>
           <span class="code-value" id="myCallCode">---</span>
         </div>
-        <button class="btn ghost" id="copyCodeBtn" style="padding:9px 12px; font-size:12.5px;">نسخ كود الاتصال</button>
+        <button class="btn ghost" id="copyCodeBtn" style="width:auto; padding:8px 12px; font-size:12px;">نسخ الكود</button>
       </div>
 
-      <div class="history-card">
-        <div class="history-header">
-          <span>السجل (آخر 5 متصلين)</span>
-          <span id="historyCount" style="color:var(--muted); font-size:11.5px;">0 / 5</span>
+      <!-- قائمة جهات الاتصال -->
+      <div class="panel-card">
+        <div class="panel-top">
+          <span class="panel-title">جهات الاتصال</span>
+          <button type="button" class="plus-btn" id="openAddContactBtn" title="إضافة جهة اتصال">+</button>
         </div>
-        <div class="history-list" id="callHistoryList">
-          <div class="history-empty">لا يوجد متصلون في السجل بعد</div>
+
+        <div id="addContactBox" class="inline-bar hidden">
+          <input class="field" type="text" maxlength="3" inputmode="numeric" id="newContactCodeInput" placeholder="أدخل كود من 3 أرقام" />
+          <button type="button" class="btn" id="confirmAddContactBtn" style="width:auto; padding:9px 12px; font-size:12px;">إضافة</button>
+          <button type="button" class="btn ghost" id="cancelAddContactBtn" style="width:auto; padding:9px 10px; font-size:12px;">إلغاء</button>
+        </div>
+
+        <div id="contactLongPressBar" class="context-menu hidden">
+          <span id="contactLongPressLabel" style="font-weight:700; color:#93c5fd;">خيارات جهة الاتصال</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn ghost" id="renameContactBtn" style="width:auto; padding:5px 9px; font-size:11.5px;">إعادة تسمية</button>
+            <button type="button" class="btn danger" id="deleteContactBtn" style="width:auto; padding:5px 9px; font-size:11.5px;">حذف</button>
+            <button type="button" class="btn ghost" id="closeContactMenuBtn" style="width:auto; padding:5px 7px; font-size:11.5px;">×</button>
+          </div>
+        </div>
+
+        <div id="renameContactBox" class="inline-bar hidden">
+          <input class="field" type="text" id="renameContactInput" placeholder="الاسم الجديد" />
+          <button type="button" class="btn" id="confirmRenameContactBtn" style="width:auto; padding:9px 12px; font-size:12px;">حفظ</button>
+          <button type="button" class="btn ghost" id="cancelRenameContactBtn" style="width:auto; padding:9px 10px; font-size:12px;">إلغاء</button>
+        </div>
+
+        <div class="contact-scroll" id="contactsList">
+          <div class="empty-msg">لا توجد جهات اتصال بعد. اضغط + لإضافة كود</div>
+        </div>
+      </div>
+
+      <!-- السجل (آخر 5 متصلين) -->
+      <div class="panel-card">
+        <div class="panel-top">
+          <span class="panel-title">السجل (آخر 5 متصلين)</span>
+          <span class="panel-badge" id="historyCount">0 / 5</span>
+        </div>
+
+        <div id="historyLongPressBar" class="context-menu hidden">
+          <span id="historyLongPressLabel" style="font-weight:700; color:#93c5fd;">خيارات السجل</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn" id="historyAddContactBtn" style="width:auto; padding:5px 9px; font-size:11.5px;">إضافة لجهات الاتصال</button>
+            <button type="button" class="btn danger" id="historyDeleteBtn" style="width:auto; padding:5px 9px; font-size:11.5px;">حذف</button>
+            <button type="button" class="btn ghost" id="closeHistoryMenuBtn" style="width:auto; padding:5px 7px; font-size:11.5px;">×</button>
+          </div>
+        </div>
+
+        <div class="contact-scroll" id="callHistoryList">
+          <div class="empty-msg">لا يوجد متصلون في السجل بعد</div>
         </div>
       </div>
 
@@ -463,16 +597,16 @@
           <div class="timer" id="callTimer">00:00</div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:10px;">
+        <div class="grid-2" style="margin-bottom:8px;">
           <button class="btn" id="callBtn">اتصال</button>
           <button class="btn warn" id="answerBtn" disabled>رد</button>
         </div>
 
-        <div style="margin-bottom:10px;">
+        <div style="margin-bottom:8px;">
           <button class="btn ghost" id="muteBtn" disabled>كتم الصوت</button>
         </div>
 
-        <button class="btn danger" id="hangupBtn" disabled style="margin-bottom:10px;">إنهاء المكالمة</button>
+        <button class="btn danger" id="hangupBtn" disabled style="margin-bottom:8px;">إنهاء المكالمة</button>
       </div>
 
       <div id="chatTabPanel" class="hidden">
@@ -493,7 +627,7 @@
         </div>
 
         <div class="chat-box" id="chatMessagesBox">
-          <div style="text-align:center; color:var(--muted); font-size:12.5px; margin:auto;">أدخل كود من 3 أرقام لبدء المراسلة</div>
+          <div class="empty-msg" style="margin:auto;">أدخل كود من 3 أرقام لبدء المراسلة</div>
         </div>
 
         <div class="chat-send-row">
@@ -502,7 +636,7 @@
         </div>
       </div>
 
-      <button class="btn ghost" id="logoutBtn" style="padding:10px; font-size:12.5px; margin-top:8px;">تسجيل الخروج</button>
+      <button class="btn ghost" id="logoutBtn" style="padding:10px; font-size:12.5px; margin-top:6px;">تسجيل الخروج</button>
     </div>
 
     <div class="status" id="statusText">جاري تحميل التطبيق...</div>
@@ -612,6 +746,8 @@
     let activeChatId = null;
     let activeChatPeer = null;
     let selectedMessageId = null;
+    let selectedContactCode = null;
+    let selectedHistoryCode = null;
     let incomingCallDoc = null;
     let isMuted = false;
     let timerInterval = null;
@@ -629,6 +765,28 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const myCallCodeEl = document.getElementById("myCallCode");
     const copyCodeBtn = document.getElementById("copyCodeBtn");
+
+    const openAddContactBtn = document.getElementById("openAddContactBtn");
+    const addContactBox = document.getElementById("addContactBox");
+    const newContactCodeInput = document.getElementById("newContactCodeInput");
+    const confirmAddContactBtn = document.getElementById("confirmAddContactBtn");
+    const cancelAddContactBtn = document.getElementById("cancelAddContactBtn");
+    const contactLongPressBar = document.getElementById("contactLongPressBar");
+    const contactLongPressLabel = document.getElementById("contactLongPressLabel");
+    const renameContactBtn = document.getElementById("renameContactBtn");
+    const deleteContactBtn = document.getElementById("deleteContactBtn");
+    const closeContactMenuBtn = document.getElementById("closeContactMenuBtn");
+    const renameContactBox = document.getElementById("renameContactBox");
+    const renameContactInput = document.getElementById("renameContactInput");
+    const confirmRenameContactBtn = document.getElementById("confirmRenameContactBtn");
+    const cancelRenameContactBtn = document.getElementById("cancelRenameContactBtn");
+    const contactsList = document.getElementById("contactsList");
+
+    const historyLongPressBar = document.getElementById("historyLongPressBar");
+    const historyLongPressLabel = document.getElementById("historyLongPressLabel");
+    const historyAddContactBtn = document.getElementById("historyAddContactBtn");
+    const historyDeleteBtn = document.getElementById("historyDeleteBtn");
+    const closeHistoryMenuBtn = document.getElementById("closeHistoryMenuBtn");
     const callHistoryList = document.getElementById("callHistoryList");
     const historyCount = document.getElementById("historyCount");
     const targetCodeInput = document.getElementById("targetCodeInput");
@@ -659,6 +817,294 @@
 
     const setStatus = (msg) => { statusText.textContent = msg; };
 
+    function deriveDisplayName(user) {
+      if (myUsername && myUsername.trim()) return myUsername.trim();
+      if (user && user.email) {
+        const part = user.email.split("@")[0];
+        if (part) return part;
+      }
+      return "مستخدم";
+    }
+
+    function getInitials(name) {
+      const clean = (name || "").trim();
+      if (!clean) return "•";
+      return clean.slice(0, 2);
+    }
+
+    function attachLongPress(element, onLongPress, onShortTap) {
+      let pressTimer = null;
+      let triggeredLongPress = false;
+      let startX = 0;
+      let startY = 0;
+
+      const clearTimer = () => {
+        if (pressTimer) {
+          clearTimeout(pressTimer);
+          pressTimer = null;
+        }
+      };
+
+      const startPress = (x, y, e) => {
+        triggeredLongPress = false;
+        startX = x;
+        startY = y;
+        clearTimer();
+        pressTimer = setTimeout(() => {
+          triggeredLongPress = true;
+          if (e && typeof e.preventDefault === "function") e.preventDefault();
+          onLongPress();
+        }, 480);
+      };
+
+      const movePress = (x, y) => {
+        if (Math.abs(x - startX) > 12 || Math.abs(y - startY) > 12) {
+          clearTimer();
+        }
+      };
+
+      const endPress = (e) => {
+        const wasLong = triggeredLongPress;
+        clearTimer();
+        if (!wasLong && typeof onShortTap === "function") {
+          onShortTap(e);
+        }
+      };
+
+      element.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches[0]) {
+          startPress(e.touches[0].clientX, e.touches[0].clientY, e);
+        }
+      }, { passive: true });
+
+      element.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+          movePress(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      element.addEventListener("touchend", (e) => {
+        if (triggeredLongPress && e.cancelable) e.preventDefault();
+        endPress(e);
+      });
+
+      element.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        startPress(e.clientX, e.clientY, e);
+      });
+
+      element.addEventListener("mousemove", (e) => {
+        movePress(e.clientX, e.clientY);
+      });
+
+      element.addEventListener("mouseup", endPress);
+      element.addEventListener("mouseleave", clearTimer);
+
+      element.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        triggeredLongPress = true;
+        clearTimer();
+        onLongPress();
+      });
+    }
+
+    function getContactsStorageKey() {
+      return currentUser ? `callme_contacts_${currentUser.uid}` : null;
+    }
+
+    function loadContactsList() {
+      const key = getContactsStorageKey();
+      if (!key) return [];
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveContactsList(list) {
+      const key = getContactsStorageKey();
+      if (!key) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function hideContactMenus() {
+      selectedContactCode = null;
+      contactLongPressBar.classList.add("hidden");
+      renameContactBox.classList.add("hidden");
+      renameContactInput.value = "";
+      contactsList.querySelectorAll(".contact-tile.active-tile").forEach(el => el.classList.remove("active-tile"));
+    }
+
+    function renderContacts() {
+      const list = loadContactsList();
+      contactsList.innerHTML = "";
+
+      if (!list.length) {
+        contactsList.innerHTML = '<div class="empty-msg">لا توجد جهات اتصال بعد. اضغط + لإضافة كود</div>';
+        return;
+      }
+
+      list.forEach((contact) => {
+        const row = document.createElement("div");
+        row.className = `contact-tile${contact.code === selectedContactCode ? " active-tile" : ""}`;
+        const displayName = (contact.username || "").trim() || `مستخدم ${contact.code}`;
+        row.innerHTML = `
+          <div class="tile-left">
+            <div class="avatar">${escapeHtml(getInitials(displayName))}</div>
+            <span class="tile-name">${escapeHtml(displayName)}</span>
+          </div>
+          <span class="tile-code">${escapeHtml(contact.code)}</span>
+        `;
+
+        attachLongPress(
+          row,
+          () => {
+            hideHistoryMenus();
+            selectedContactCode = contact.code;
+            renameContactBox.classList.add("hidden");
+            contactLongPressLabel.textContent = `${displayName} (${contact.code})`;
+            contactLongPressBar.classList.remove("hidden");
+            renderContacts();
+          },
+          () => {
+            hideContactMenus();
+            hideHistoryMenus();
+            activatePeerByCode(contact.code, contact.username, contact.uid, false);
+          }
+        );
+
+        contactsList.appendChild(row);
+      });
+    }
+
+    function addOrUpdateContact(contact) {
+      if (!currentUser || !contact || !/^\d{3}$/.test(String(contact.code || ""))) return false;
+      if (!contact.uid || contact.uid === currentUser.uid) return false;
+
+      const cleanCode = String(contact.code).trim();
+      const resolvedName = (contact.username || "").trim();
+      if (!resolvedName) return false;
+
+      const list = loadContactsList();
+      const existingIndex = list.findIndex((x) => x.code === cleanCode || x.uid === contact.uid);
+
+      if (existingIndex >= 0) {
+        list[existingIndex] = {
+          uid: contact.uid,
+          username: resolvedName,
+          code: cleanCode
+        };
+      } else {
+        list.unshift({
+          uid: contact.uid,
+          username: resolvedName,
+          code: cleanCode
+        });
+      }
+
+      saveContactsList(list);
+      renderContacts();
+      return true;
+    }
+
+    openAddContactBtn.onclick = () => {
+      hideContactMenus();
+      hideHistoryMenus();
+      addContactBox.classList.toggle("hidden");
+      if (!addContactBox.classList.contains("hidden")) {
+        newContactCodeInput.value = "";
+        newContactCodeInput.focus();
+      }
+    };
+
+    cancelAddContactBtn.onclick = () => {
+      addContactBox.classList.add("hidden");
+      newContactCodeInput.value = "";
+    };
+
+    async function handleAddContactByCode() {
+      if (!currentUser) return;
+      const cleanCode = newContactCodeInput.value.trim();
+      if (!/^\d{3}$/.test(cleanCode)) {
+        return setStatus("أدخل كوداً صحيحاً مكوّناً من 3 أرقام.");
+      }
+
+      setStatus("جاري التحقق من الكود...");
+      const resolved = await resolveTargetUser(cleanCode);
+      if (!resolved || !resolved.uid) {
+        return setStatus("هذا الكود غير صحيح ولا يخص أي مستخدم.");
+      }
+      if (resolved.uid === currentUser.uid) {
+        return setStatus("لا يمكنك إضافة كود حسابك الخاص.");
+      }
+
+      const displayName = resolved.username || resolved.emailPrefix || `مستخدم ${cleanCode}`;
+      addOrUpdateContact({ uid: resolved.uid, username: displayName, code: cleanCode });
+      addContactBox.classList.add("hidden");
+      newContactCodeInput.value = "";
+      setStatus(`تمت إضافة ${displayName} (${cleanCode}) إلى جهات الاتصال.`);
+    }
+
+    confirmAddContactBtn.onclick = handleAddContactByCode;
+    newContactCodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleAddContactByCode();
+      }
+    });
+
+    renameContactBtn.onclick = () => {
+      if (!selectedContactCode) return;
+      const list = loadContactsList();
+      const target = list.find((c) => c.code === selectedContactCode);
+      if (!target) return;
+      renameContactInput.value = target.username || "";
+      renameContactBox.classList.remove("hidden");
+      renameContactInput.focus();
+    };
+
+    cancelRenameContactBtn.onclick = () => {
+      renameContactBox.classList.add("hidden");
+      renameContactInput.value = "";
+    };
+
+    confirmRenameContactBtn.onclick = () => {
+      if (!selectedContactCode) return;
+      const newName = renameContactInput.value.trim();
+      if (!newName) return setStatus("أدخل الاسم الجديد أولاً.");
+
+      const list = loadContactsList();
+      const idx = list.findIndex((c) => c.code === selectedContactCode);
+      if (idx >= 0) {
+        list[idx].username = newName;
+        saveContactsList(list);
+        if (targetCodeInput.value.trim() === selectedContactCode) {
+          callPeerLabel.textContent = formatPeerDisplay(newName, selectedContactCode);
+          chatPeerTitle.textContent = formatPeerDisplay(newName, selectedContactCode);
+        }
+        setStatus("تمت إعادة تسمية جهة الاتصال.");
+      }
+      hideContactMenus();
+      renderContacts();
+    };
+
+    deleteContactBtn.onclick = () => {
+      if (!selectedContactCode) return;
+      const codeToDelete = selectedContactCode;
+      const list = loadContactsList().filter((c) => c.code !== codeToDelete);
+      saveContactsList(list);
+      hideContactMenus();
+      renderContacts();
+      setStatus("تم حذف جهة الاتصال.");
+    };
+
+    closeContactMenuBtn.onclick = () => hideContactMenus();
+
     function getHistoryStorageKey() {
       return currentUser ? `callme_history_${currentUser.uid}` : null;
     }
@@ -683,28 +1129,87 @@
       } catch (e) {}
     }
 
+    function hideHistoryMenus() {
+      selectedHistoryCode = null;
+      historyLongPressBar.classList.add("hidden");
+      callHistoryList.querySelectorAll(".contact-tile.active-tile").forEach(el => el.classList.remove("active-tile"));
+    }
+
     function renderCallHistory() {
       const list = loadHistoryList();
       historyCount.textContent = `${list.length} / ${MAX_HISTORY_ITEMS}`;
       callHistoryList.innerHTML = "";
 
       if (!list.length) {
-        callHistoryList.innerHTML = '<div class="history-empty">لا يوجد متصلون في السجل بعد</div>';
+        callHistoryList.innerHTML = '<div class="empty-msg">لا يوجد متصلون في السجل بعد</div>';
         return;
       }
 
       list.forEach((entry, index) => {
         const item = document.createElement("div");
-        item.className = `history-item${index === 0 ? " top-item" : ""}`;
+        const isSelected = entry.code === selectedHistoryCode;
+        item.className = `contact-tile${index === 0 || isSelected ? " active-tile" : ""}`;
         const displayName = (entry.username || "").trim() || `مستخدم ${entry.code}`;
         item.innerHTML = `
-          <span class="history-name">${escapeHtml(displayName)}</span>
-          <span class="history-code">${escapeHtml(entry.code)}</span>
+          <div class="tile-left">
+            <div class="avatar">${escapeHtml(getInitials(displayName))}</div>
+            <span class="tile-name">${escapeHtml(displayName)}</span>
+          </div>
+          <span class="tile-code">${escapeHtml(entry.code)}</span>
         `;
-        item.onclick = () => selectHistoryContact(entry);
+
+        attachLongPress(
+          item,
+          () => {
+            hideContactMenus();
+            selectedHistoryCode = entry.code;
+            historyLongPressLabel.textContent = `${displayName} (${entry.code})`;
+            historyLongPressBar.classList.remove("hidden");
+            renderCallHistory();
+          },
+          () => {
+            hideHistoryMenus();
+            hideContactMenus();
+            activatePeerByCode(entry.code, entry.username, entry.uid, true);
+          }
+        );
+
         callHistoryList.appendChild(item);
       });
     }
+
+    historyAddContactBtn.onclick = async () => {
+      if (!selectedHistoryCode) return;
+      const list = loadHistoryList();
+      const entry = list.find((x) => x.code === selectedHistoryCode);
+      if (!entry) return;
+
+      const resolved = await resolveTargetUser(entry.code);
+      if (!resolved || !resolved.uid) {
+        hideHistoryMenus();
+        return setStatus("هذا الكود غير مسجل لأي مستخدم حالياً.");
+      }
+
+      addOrUpdateContact({
+        uid: resolved.uid,
+        username: entry.username || resolved.username || resolved.emailPrefix || `مستخدم ${entry.code}`,
+        code: entry.code
+      });
+      hideHistoryMenus();
+      setStatus(`تمت إضافة ${entry.username || entry.code} إلى جهات الاتصال.`);
+    };
+
+    historyDeleteBtn.onclick = () => {
+      if (!selectedHistoryCode) return;
+      const codeToRemove = selectedHistoryCode;
+      const next = loadHistoryList().filter((x) => x.code !== codeToRemove);
+      saveHistoryList(next);
+      hideHistoryMenus();
+      renderCallHistory();
+      setStatus("تم حذف المستخدم من السجل.");
+    };
+
+    closeHistoryMenuBtn.onclick = () => hideHistoryMenus();
 
     function recordContactInHistory(contact) {
       if (!currentUser || !contact || !/^\d{3}$/.test(String(contact.code || ""))) return;
@@ -726,23 +1231,31 @@
       renderCallHistory();
     }
 
-    async function selectHistoryContact(entry) {
-      if (!currentUser || !entry) return;
-      const cleanCode = String(entry.code || "").trim();
+    async function activatePeerByCode(code, fallbackUsername, fallbackUid, moveInHistory) {
+      if (!currentUser) return;
+      const cleanCode = String(code || "").trim();
       if (!/^\d{3}$/.test(cleanCode)) return;
 
+      const savedContact = loadContactsList().find((c) => c.code === cleanCode);
       let resolved = {
-        uid: entry.uid || "",
-        username: entry.username || "",
+        uid: fallbackUid || (savedContact && savedContact.uid) || "",
+        username: (savedContact && savedContact.username) || fallbackUsername || "",
         code: cleanCode
       };
 
       const latest = await resolveTargetUser(cleanCode);
       if (latest) {
-        resolved = latest;
+        resolved = {
+          uid: latest.uid,
+          username: (savedContact && savedContact.username) || latest.username || latest.emailPrefix || resolved.username,
+          code: cleanCode
+        };
       }
 
-      recordContactInHistory(resolved);
+      if (moveInHistory) {
+        recordContactInHistory(resolved);
+      }
+
       targetCodeInput.value = resolved.code;
       callPeerLabel.textContent = formatPeerDisplay(resolved.username, resolved.code);
       chatPeerTitle.textContent = formatPeerDisplay(resolved.username, resolved.code);
@@ -775,27 +1288,11 @@
     }
 
     function attachLongPressToMessage(element, msgId) {
-      let pressTimer = null;
-      const startPress = () => {
-        clearTimeout(pressTimer);
-        pressTimer = setTimeout(() => {
-          selectMessageForDelete(msgId, element);
-        }, 480);
-      };
-      const cancelPress = () => {
-        clearTimeout(pressTimer);
-      };
-
-      element.addEventListener("touchstart", startPress, { passive: true });
-      element.addEventListener("touchend", cancelPress);
-      element.addEventListener("touchmove", cancelPress);
-      element.addEventListener("mousedown", startPress);
-      element.addEventListener("mouseup", cancelPress);
-      element.addEventListener("mouseleave", cancelPress);
-      element.addEventListener("contextmenu", (e) => {
-        e.preventDefault();
-        selectMessageForDelete(msgId, element);
-      });
+      attachLongPress(
+        element,
+        () => selectMessageForDelete(msgId, element),
+        null
+      );
     }
 
     confirmDeleteMsgBtn.onclick = async () => {
@@ -917,14 +1414,18 @@
     }
 
     async function resolveTargetUser(inputValue) {
-      const clean = inputValue.trim();
+      const clean = String(inputValue || "").trim();
       if (!/^\d{3}$/.test(clean)) return null;
       const codeSnap = await getDoc(doc(db, "callCodes", clean));
       if (!codeSnap.exists() || !codeSnap.data().uid) return null;
-      const uid = codeSnap.data().uid;
+      const uid = String(codeSnap.data().uid).trim();
+      if (!uid) return null;
       const userSnap = await getDoc(doc(db, "users", uid));
-      const username = userSnap.exists() ? (userSnap.data().username || "") : "";
-      return { uid, username, code: clean };
+      if (!userSnap.exists()) return null;
+      const uData = userSnap.data() || {};
+      const username = (uData.username || "").trim();
+      const emailPrefix = uData.email ? String(uData.email).split("@")[0] : "";
+      return { uid, username, emailPrefix, code: clean };
     }
 
     function subscribeToChatMessages(chatId, peerInfo) {
@@ -940,7 +1441,7 @@
           clearSelectedMessage();
         }
         if (snap.empty) {
-          chatMessagesBox.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:12.5px; margin:auto;">لا توجد رسائل بعد. ابدأ الكتابة الآن</div>';
+          chatMessagesBox.innerHTML = '<div class="empty-msg" style="margin:auto;">لا توجد رسائل بعد. ابدأ الكتابة الآن</div>';
           return;
         }
         snap.forEach((docSnap) => {
@@ -979,17 +1480,19 @@
         return;
       }
 
+      const displayName = targetInfo.username || targetInfo.emailPrefix || clean;
+      const peerObj = { uid: targetInfo.uid, username: displayName, code: targetInfo.code };
       const newChatId = buildChatId(currentUser.uid, targetInfo.uid);
-      activeChatPeer = targetInfo;
-      chatPeerTitle.textContent = formatPeerDisplay(targetInfo.username, targetInfo.code);
-      recordContactInHistory(targetInfo);
+      activeChatPeer = peerObj;
+      chatPeerTitle.textContent = formatPeerDisplay(displayName, targetInfo.code);
+      recordContactInHistory(peerObj);
 
       if (activeChatId === newChatId && unsubChatMessages) return;
       if (unsubChatMessages) { unsubChatMessages(); unsubChatMessages = null; }
       activeChatId = newChatId;
       clearSelectedMessage();
 
-      subscribeToChatMessages(activeChatId, targetInfo);
+      subscribeToChatMessages(activeChatId, peerObj);
     }
 
     function escapeHtml(str) {
@@ -1019,7 +1522,7 @@
           type: "text",
           text,
           senderId: currentUser.uid,
-          senderName: myUsername || "",
+          senderName: deriveDisplayName(currentUser),
           senderCode: myCallCode || "",
           receiverId: activeChatPeer.uid,
           createdAt: Date.now()
@@ -1095,6 +1598,8 @@
       activeChatId = null;
       activeChatPeer = null;
       clearSelectedMessage();
+      hideContactMenus();
+      hideHistoryMenus();
       await signOut(auth);
     };
 
@@ -1126,7 +1631,7 @@
             body: body || "لديك مكالمة واردة على Call_me",
             callId: callId || "",
             callerCode: myCallCode || "",
-            callerName: myUsername || ""
+            callerName: deriveDisplayName(currentUser)
           })
         });
       } catch (e) {}
@@ -1145,7 +1650,7 @@
         pendingSignupUsername = null;
         myCallCode = await ensureCallCodeForUser(user.uid);
         myCallCodeEl.textContent = myCallCode;
-        headerTitle.textContent = myUsername ? `Call_me · ${myUsername}` : "Call_me";
+        headerTitle.textContent = deriveDisplayName(user);
 
         await setDoc(userRef, {
           email: user.email,
@@ -1155,6 +1660,7 @@
         }, { merge: true });
 
         await saveFcmTokenIfNeeded(user.uid);
+        renderContacts();
         renderCallHistory();
         listenForIncomingCalls(user.uid);
         setStatus("جاهز للاتصال والدردشة.");
@@ -1162,8 +1668,9 @@
         myUsername = null;
         myCallCode = null;
         myCallCodeEl.textContent = "---";
-        headerTitle.textContent = "Call_me";
-        callHistoryList.innerHTML = '<div class="history-empty">لا يوجد متصلون في السجل بعد</div>';
+        headerTitle.textContent = "حسابي";
+        contactsList.innerHTML = '<div class="empty-msg">لا توجد جهات اتصال بعد. اضغط + لإضافة كود</div>';
+        callHistoryList.innerHTML = '<div class="empty-msg">لا يوجد متصلون في السجل بعد</div>';
         historyCount.textContent = `0 / ${MAX_HISTORY_ITEMS}`;
         authSection.classList.remove("hidden");
         mainSection.classList.add("hidden");
@@ -1241,12 +1748,13 @@
       if (targetInfo.uid === currentUser.uid) return setStatus("لا يمكنك الاتصال بنفس الكود.");
 
       try {
-        recordContactInHistory(targetInfo);
+        const displayName = targetInfo.username || targetInfo.emailPrefix || targetInfo.code;
+        recordContactInHistory({ uid: targetInfo.uid, username: displayName, code: targetInfo.code });
         setStatus("جاري تجهيز المكالمة...");
         await ensureMicrophone();
         pc = createPeerConnection();
 
-        const peerDisplay = formatPeerDisplay(targetInfo.username, targetInfo.code);
+        const peerDisplay = formatPeerDisplay(displayName, targetInfo.code);
         callPeerLabel.textContent = peerDisplay;
 
         const callDocRef = doc(collection(db, "calls"));
@@ -1264,10 +1772,10 @@
 
         await setDoc(callDocRef, {
           callerId: currentUser.uid,
-          callerName: myUsername || "",
+          callerName: deriveDisplayName(currentUser),
           callerCode: myCallCode || "",
           calleeId: targetInfo.uid,
-          calleeName: targetInfo.username || "",
+          calleeName: displayName,
           calleeCode: targetInfo.code,
           status: "calling",
           offer: { type: offer.type, sdp: offer.sdp },
@@ -1277,7 +1785,7 @@
         await sendPushNotification(
           targetInfo.uid,
           "مكالمة واردة",
-          `اتصال من ${formatPeerDisplay(myUsername, myCallCode)}`,
+          `اتصال من ${formatPeerDisplay(deriveDisplayName(currentUser), myCallCode)}`,
           callDocRef.id
         );
 
