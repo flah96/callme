@@ -457,7 +457,6 @@
         <button class="tab-btn" id="chatTabBtn">الدردشة</button>
       </div>
 
-      <!-- قسم المكالمات -->
       <div id="callTabPanel">
         <div class="call-stage">
           <div class="center-label" id="callPeerLabel">جاهز للاتصال</div>
@@ -476,7 +475,6 @@
         <button class="btn danger" id="hangupBtn" disabled style="margin-bottom:10px;">إنهاء المكالمة</button>
       </div>
 
-      <!-- قسم الرسائل النصية -->
       <div id="chatTabPanel" class="hidden">
         <div class="chat-header-bar">
           <span id="chatPeerTitle" style="font-weight:700; color:#93c5fd;">اختر كوداً لفتح المحادثة</span>
@@ -507,9 +505,57 @@
       <button class="btn ghost" id="logoutBtn" style="padding:10px; font-size:12.5px; margin-top:8px;">تسجيل الخروج</button>
     </div>
 
-    <div class="status" id="statusText"></div>
+    <div class="status" id="statusText">جاري تحميل التطبيق...</div>
     <audio id="remoteAudio" autoplay playsinline></audio>
   </div>
+
+  <script>
+    (function () {
+      const statusEl = document.getElementById("statusText");
+      const showError = (msg) => {
+        if (statusEl) statusEl.textContent = msg;
+      };
+      window.addEventListener("error", (e) => {
+        showError("خطأ في الصفحة: " + (e.message || "تعذر تشغيل السكربت"));
+      });
+      window.addEventListener("unhandledrejection", (e) => {
+        const reason = e && e.reason ? (e.reason.message || String(e.reason)) : "خطأ غير متوقع";
+        showError("خطأ في الاتصال: " + reason);
+      });
+
+      const signupBtn = document.getElementById("signupBtn");
+      const loginBtn = document.getElementById("loginBtn");
+      const signupNameWrap = document.getElementById("signupNameWrap");
+      const usernameInput = document.getElementById("usernameInput");
+
+      signupBtn.addEventListener("click", () => {
+        if (typeof window.__callmeSignup === "function") {
+          window.__callmeSignup();
+        } else {
+          const uname = usernameInput.value.trim();
+          if (signupNameWrap.classList.contains("hidden")) {
+            signupNameWrap.classList.remove("hidden");
+            usernameInput.focus();
+            showError("أدخل اسم المستخدم ثم اضغط حساب جديد مرة أخرى.");
+            return;
+          }
+          if (!uname) {
+            showError("يرجى إدخال اسم المستخدم.");
+            return;
+          }
+          showError("جاري تحميل خدمات Firebase... تأكد من توفر الإنترنت وأعد المحاولة.");
+        }
+      });
+
+      loginBtn.addEventListener("click", () => {
+        if (typeof window.__callmeLogin === "function") {
+          window.__callmeLogin();
+        } else {
+          showError("جاري تحميل خدمات Firebase... تأكد من توفر الإنترنت وأعد المحاولة.");
+        }
+      });
+    })();
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -660,7 +706,7 @@
       });
     }
 
-    function recordContactInHistory(contact, moveToTopOnly = false) {
+    function recordContactInHistory(contact) {
       if (!currentUser || !contact || !/^\d{3}$/.test(String(contact.code || ""))) return;
       if (contact.uid && contact.uid === currentUser.uid) return;
 
@@ -696,7 +742,7 @@
         resolved = latest;
       }
 
-      recordContactInHistory(resolved, true);
+      recordContactInHistory(resolved);
       targetCodeInput.value = resolved.code;
       callPeerLabel.textContent = formatPeerDisplay(resolved.username, resolved.code);
       chatPeerTitle.textContent = formatPeerDisplay(resolved.username, resolved.code);
@@ -948,10 +994,10 @@
 
     function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     openChatBtn.onclick = () => openChatWithCode(targetCodeInput.value.trim());
@@ -1001,32 +1047,46 @@
       }
     };
 
-    signupBtn.onclick = async () => {
+    async function handleSignup() {
       const uname = usernameInput.value.trim();
+      const email = emailInput.value.trim();
+      const pass = passwordInput.value;
+
       if (signupNameWrap.classList.contains("hidden")) {
         signupNameWrap.classList.remove("hidden");
         usernameInput.focus();
         return setStatus("أدخل اسم المستخدم ثم اضغط حساب جديد مرة أخرى.");
       }
       if (!uname) return setStatus("يرجى إدخال اسم المستخدم.");
+      if (!email || !pass) return setStatus("يرجى إدخال البريد الإلكتروني وكلمة المرور.");
+
       try {
         setStatus("جاري إنشاء الحساب...");
         pendingSignupUsername = uname;
-        await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+        await createUserWithEmailAndPassword(auth, email, pass);
       } catch (e) {
         pendingSignupUsername = null;
-        setStatus(e.message);
+        setStatus(e.message || "تعذر إنشاء الحساب.");
       }
-    };
+    }
 
-    loginBtn.onclick = async () => {
+    async function handleLogin() {
+      const email = emailInput.value.trim();
+      const pass = passwordInput.value;
+      if (!email || !pass) return setStatus("يرجى إدخال البريد الإلكتروني وكلمة المرور.");
+
       try {
         setStatus("جاري تسجيل الدخول...");
-        await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+        await signInWithEmailAndPassword(auth, email, pass);
       } catch (e) {
-        setStatus(e.message);
+        setStatus(e.message || "تعذر تسجيل الدخول.");
       }
-    };
+    }
+
+    window.__callmeSignup = handleSignup;
+    window.__callmeLogin = handleLogin;
+    signupBtn.onclick = handleSignup;
+    loginBtn.onclick = handleLogin;
 
     logoutBtn.onclick = async () => {
       await cleanupCall(false);
